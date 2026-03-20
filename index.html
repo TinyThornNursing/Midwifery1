@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>จำลองข้อสอบสภาวิชาการผดุงครรภ์</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #fdf2f8; /* slate-50 to pinkish */
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        .slide-container {
+            width: 100%;
+            max-width: 500px;
+            height: 100%;
+            background: #ffffff;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 50px -12px rgba(225, 29, 72, 0.15);
+        }
+        @media (min-width: 500px) {
+            .slide-container {
+                height: 95vh;
+                border-radius: 24px;
+                border: 1px solid #fce7f3;
+            }
+        }
+        
+        .choice-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .selected-choice {
+            background-color: #ffe4e6 !important; /* rose-100 */
+            border-color: #e11d48 !important; /* rose-600 */
+            color: #881337 !important; /* rose-900 */
+        }
+        .selected-choice-mark {
+            background-color: #e11d48 !important; /* rose-600 */
+            border-color: #e11d48 !important;
+            color: white !important;
+        }
+
+        .correct {
+            background-color: #ecfdf5 !important;
+            border-color: #10b981 !important;
+            color: #064e3b !important;
+        }
+        .wrong {
+            background-color: #fef2f2 !important;
+            border-color: #ef4444 !important;
+            color: #7f1d1d !important;
+        }
+        .correct-mark { background-color: #10b981 !important; color: white !important; border-color: #10b981 !important; }
+        .wrong-mark { background-color: #ef4444 !important; color: white !important; border-color: #ef4444 !important; }
+        
+        .custom-scroll::-webkit-scrollbar { width: 4px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #fbcfe8; border-radius: 10px; }
+        
+        .fade-in { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .logo-container {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid #fff1f2;
+            margin: 0 auto 1.5rem;
+            background-color: #fff1f2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(225, 29, 72, 0.08);
+        }
+        .copyright-text {
+            font-size: 11px;
+            color: #fb7185; /* rose-300 */
+            font-weight: 500;
+            letter-spacing: 0.05em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        <div id="quiz-header" class="hidden bg-rose-600 text-white px-6 py-4 shadow-md z-20 shrink-0">
+            <div class="flex justify-between items-center mb-2">
+                <div>
+                    <h1 class="text-lg font-bold text-white">วิเคราะห์สภาฯ วิชาการผดุงครรภ์</h1>
+                    <div class="flex items-center gap-2 mt-1">
+                        <span class="bg-rose-500 text-[10px] px-2 py-0.5 rounded-full border border-rose-400 flex items-center gap-1 text-white">
+                            <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span id="timer-display">00:00</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="bg-rose-700 px-3 py-1 rounded-full text-sm font-bold border border-rose-500 text-white">
+                    <span id="current-q">1</span> / <span id="total-q">0</span>
+                </div>
+            </div>
+            <div class="w-full bg-rose-800/30 h-1.5 rounded-full overflow-hidden">
+                <div id="progress-bar" class="bg-rose-200 h-full transition-all duration-300" style="width: 2.5%"></div>
+            </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto custom-scroll p-4 bg-slate-50 flex flex-col" id="content-area">
+            
+            <div id="start-screen" class="relative flex-1 flex flex-col items-center justify-center text-center p-6 fade-in">
+                <div class="logo-container">
+                    <img id="main-logo" src="https://lh3.googleusercontent.com/pw/AP1GczOhXkW4oWwrsLnG0l496-ZmoL2P8kBT3KJ4xIbToTSMaA__Sz5x0L1x3mu0_ppAq74cXYnGlUO9KxYqKxh2YEstUaCZM1hoKHiUULQ6y2e7LvOQE1gyznDaU0Qptj5oSLdfbV7-FOWTpnbRUrpCeNrmMQ=w915-h915-s-no-gm?authuser=0" alt="Logo" class="w-full h-full object-cover" 
+                         onerror="this.src='https://cdn-icons-png.flaticon.com/512/3844/3844621.png';">
+                </div>
+
+                <h2 class="text-xs font-bold text-rose-600 uppercase tracking-widest mb-1">Maternal & Newborn Nursing</h2>
+                <h1 class="text-2xl font-extrabold text-slate-800 mb-1 leading-tight tracking-tight">
+                    จำลองข้อสอบสภา<br>วิชาการพยาบาลผดุงครรภ์
+                </h1>
+                <span class="text-rose-500 text-lg font-bold mb-2">(ครอบคลุม Test Blueprint)</span>
+                
+                <p class="text-slate-600 font-medium mb-8 text-lg mt-2">
+                    <span class="block text-rose-500 font-bold mb-1">(สุ่มโจทย์)</span>
+                    <span id="display-total-q">จำนวน 40 ข้อ</span>
+                </p>
+                
+                <button onclick="startQuiz()" class="w-full max-w-[280px] py-4 bg-rose-600 text-white font-bold rounded-2xl hover:bg-rose-700 transition-all shadow-xl shadow-rose-100 flex items-center justify-center gap-3 group mb-12">
+                    เริ่มทำข้อสอบ
+                    <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </button>
+
+                <div class="mt-auto pb-4 flex flex-col items-center gap-2">
+                    <div class="bg-rose-50 px-6 py-2.5 rounded-full border border-rose-100 shadow-sm">
+                        <span class="text-sm font-bold text-rose-800 tracking-wide">การพยาบาลเม่นหนาม</span>
+                    </div>
+                    <span class="copyright-text">© ลิขสิทธิ์ของการพยาบาลเม่นหนาม</span>
+                </div>
+            </div>
+
+            <div id="result-screen" class="hidden fade-in py-6 flex-1 flex flex-col text-center">
+                <div class="text-center mb-8">
+                    <div class="w-40 h-40 mx-auto mb-4 drop-shadow-md">
+                        <img id="result-image" src="" alt="Result" class="w-full h-full object-contain">
+                    </div>
+                    <h2 id="result-title" class="text-2xl font-bold text-slate-800 tracking-tight text-center">ส่งข้อสอบเรียบร้อย!</h2>
+                    <p class="text-slate-500 font-light text-center mt-1">สรุปผลการประเมินของคุณ</p>
+                </div>
+                <div class="grid grid-cols-2 gap-4 mb-8 text-center">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <span class="block text-3xl font-bold text-rose-600" id="result-score">0 / 40</span>
+                        <span class="text-xs text-slate-400 font-semibold uppercase tracking-wider">คะแนนที่ได้</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <span class="block text-3xl font-bold text-blue-600" id="result-time">00:00</span>
+                        <span class="text-xs text-slate-400 font-semibold uppercase tracking-wider">เวลาที่ใช้</span>
+                    </div>
+                </div>
+                <div class="bg-rose-50 border border-rose-100 rounded-2xl p-6 mb-8 text-center">
+                    <span class="block text-sm text-rose-800 font-medium mb-1">ร้อยละของคุณ</span>
+                    <span class="text-4xl font-black text-rose-700" id="result-percent">0%</span>
+                </div>
+                <div class="space-y-3 mb-10">
+                    <button onclick="viewReview()" class="w-full py-4 bg-white border border-rose-600 text-rose-600 font-bold rounded-xl hover:bg-rose-50 transition-colors shadow-sm border-2">ตรวจสอบเฉลยละเอียด</button>
+                    <button onclick="resetQuiz()" class="w-full py-4 bg-rose-600 text-white font-bold rounded-xl hover:bg-rose-700 transition-all shadow-lg font-bold">กลับหน้าแรก</button>
+                </div>
+                <div class="mt-auto text-center pb-2">
+                    <span class="copyright-text">© ลิขสิทธิ์ของการพยาบาลเม่นหนาม</span>
+                </div>
+            </div>
+
+            <div id="question-view" class="hidden flex-1 flex flex-col">
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 mb-4 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1.5 h-full bg-rose-500"></div>
+                    <span class="text-rose-600 font-bold text-xs block mb-2 uppercase tracking-widest tracking-tighter" id="question-mode-title">คำถาม</span>
+                    <p id="question-text" class="text-lg text-slate-800 font-medium leading-relaxed"></p>
+                </div>
+
+                <div class="space-y-3 mb-6" id="choices-container"></div>
+
+                <div id="explanation-box" class="hidden fade-in mb-6">
+                    <div id="explanation-content" class="text-slate-700 text-[14px] leading-relaxed"></div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <button id="prev-btn" onclick="prevQuestion()" class="px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-600 font-medium flex items-center justify-center gap-2 shadow-sm transition-colors hover:bg-slate-50">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        ย้อนกลับ
+                    </button>
+                    <button id="next-btn" onclick="nextQuestion()" class="px-4 py-3 rounded-xl bg-rose-600 text-white font-bold flex items-center justify-center gap-2 shadow-md transition-all hover:bg-rose-700">
+                        <span id="next-text">ถัดไป</span>
+                        <svg id="next-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+
+                 <div class="mb-4">
+                    <select id="jump-select" onchange="jumpToQuestion(this.value)" class="w-full p-2.5 border border-slate-300 rounded-xl text-sm text-slate-600 bg-white shadow-sm outline-none"></select>
+                </div>
+                
+                <div class="text-center pb-2">
+                    <span class="copyright-text">© ลิขสิทธิ์ของการพยาบาลเม่นหนาม</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ข้อมูลข้อสอบวิชาการพยาบาลผดุงครรภ์ จำนวน 40 ข้อ ตามที่ให้มา
+        var allQuestions = [
+            {
+                id: 1,
+                q: "หญิงตั้งครรภ์แรก อายุครรภ์ 32 สัปดาห์ ฝากครรภ์สม่ำเสมอ มาที่โรงพยาบาลส่งเสริมสุขภาพตำบล (รพ.สต.) ด้วยอาการเจ็บครรภ์คลอด มีมูกเลือด (Bloody show) ตรวจภายในพบปากมดลูกเปิด (Cervical dilatation) 4 เซนติเมตร ความบาง (Effacement) 80% ส่วนนำอยู่ระดับ (Station) -1 อัตราการเต้นของหัวใจทารก (FHR) 150 ครั้ง/นาที ตามขอบเขตการปฏิบัติงานของพยาบาลผดุงครรภ์ ข้อใดคือการพยาบาลที่สำคัญที่สุดเป็นอันดับแรก",
+                choices: [
+                    "เจาะถุงน้ำคร่ำ (Artificial rupture of membranes) เพื่อประเมินสีของน้ำคร่ำและเตรียมทำคลอด",
+                    "ให้ยา Terbutaline ทางหลอดเลือดดำ เพื่อยับยั้งการหดรัดตัวของมดลูกและป้องกันทารกคลอดก่อนกำหนด",
+                    "ให้นอนพักบนเตียงตะแคงซ้าย (Left lateral position) ให้ออกซิเจน และประสานงานส่งต่อ (Refer) โรงพยาบาลทันที",
+                    "เตรียมอุปกรณ์รับทารกแรกเกิดให้พร้อม และกระตุ้นให้มารดาเบ่งคลอดเมื่อปากมดลูกเปิดหมด"
+                ],
+                ans: 3,
+                correct_exp: "หญิงรายนี้มีภาวะเจ็บครรภ์คลอดก่อนกำหนด (Preterm labor) ในระยะ Active phase (เปิด 4 cm) ซึ่ง รพ.สต. ไม่มีศักยภาพเพียงพอในการดูแลทารกคลอดก่อนกำหนด บทบาทของผดุงครรภ์ตามมาตรฐานคือต้องประเมินความเสี่ยง ให้การพยาบาลเบื้องต้นเพื่อประคับประคอง (ตะแคงซ้ายเพิ่มเลือดไปเลี้ยงทารก) และส่งต่ออย่างปลอดภัย (Refer in utero) ทันที",
+                wrong_exp: "• ข้อ 1: การเจาะถุงน้ำคร่ำเป็นการเร่งคลอด และผิดขอบเขตของพยาบาลผดุงครรภ์เบื้องต้นในกรณีครรภ์เสี่ยงสูง<br>• ข้อ 2: การให้ยา Terbutaline ทาง IV เป็นการรักษาทางการแพทย์ (Medical treatment) ซึ่งเกินขอบเขตการตัดสินใจโดยอิสระของพยาบาลโดยไม่มีคำสั่งแพทย์ในขณะนั้น<br>• ข้อ 4: การให้คลอดที่ รพ.สต. ในอายุครรภ์ 32 สัปดาห์ มีความเสี่ยงต่อทารกสูงมาก (RDS, Asphyxia) จึงไม่ใช่ทางเลือกแรกหากสามารถส่งต่อได้",
+                trick: "\"ครรภ์เสี่ยง (ก่อนกำหนด/แฝด/มีโรค) ที่ รพ.สต. = First aid + Refer ทันที\" ห้ามทำคลอดเองและห้ามสั่งยาอันตรายนอกเหนือ Standing order",
+                flip_trick: "หากโจทย์เปลี่ยนเป็น \"ปากมดลูกเปิด 10 cm และมองเห็นศีรษะทารกแล้ว\" (Crowning) คำตอบจะเปลี่ยนเป็น \"ต้องเตรียมทำคลอดฉุกเฉิน และประสานกุมารแพทย์/ทีม Refer มารับหลังคลอด\" เพราะส่งต่อไม่ทันแล้ว"
+            },
+            {
+                id: 2,
+                q: "หญิงตั้งครรภ์ครรภ์ที่ 2 อายุครรภ์ 39 สัปดาห์ มาประเมินที่ห้องคลอดด้วยอาการปวดหน่วงท้องน้อยร้าวไปหลัง ตรวจพบการหดรัดตัวของมดลูก (Uterine contraction) ไม่สม่ำเสมอ มาทุก 10-15 นาที นาน 20 วินาที ความรุนแรงระดับน้อย (Mild) ผู้คลอดบอกว่าเมื่อเดินไปมาอาการปวดจะทุเลาลง ตรวจภายในปากมดลูกเปิด 1 เซนติเมตร ไม่มีการเปลี่ยนแปลงจากสัปดาห์ก่อน การพยาบาลที่ เหมาะสมที่สุด คือข้อใด",
+                choices: [
+                    "รับไว้ในโรงพยาบาล (Admit) และดูแลให้ได้รับสารน้ำทางหลอดเลือดดำ (IV fluid)",
+                    "อธิบายให้ผู้คลอดเข้าใจว่าเป็นอาการเจ็บครรภ์เตือน (False labor) และแนะนำให้กลับไปพักผ่อนที่บ้าน",
+                    "ให้ยาระงับปวด Pethidine เพื่อให้ผู้คลอดได้พักผ่อนและกระตุ้นให้ปากมดลูกเปิดเร็วขึ้น",
+                    "แนะนำให้เดินรอบๆ ห้องคลอด (Ambulation) อย่างต่อเนื่องจนกว่าปากมดลูกจะเปิด 4 เซนติเมตร"
+                ],
+                ans: 2,
+                correct_exp: "อาการเจ็บครรภ์ที่ไม่สม่ำเสมอ ปวดท้องน้อยแต่ไม่ปวดร้าวไปหลังอย่างรุนแรง (หรือบรรเทาได้ด้วยการเดิน/เปลี่ยนอิริยาบถ) และที่สำคัญที่สุดคือ \"ปากมดลูกไม่มีการเปิดขยายเพิ่มขึ้น\" เป็นลักษณะของเจ็บครรภ์เตือน (False labor) การพยาบาลคือการอธิบายให้ความมั่นใจและให้กลับบ้านได้",
+                wrong_exp: "ข้อ 1, 3 และ 4 เป็นการพยาบาลสำหรับผู้ที่มีอาการเจ็บครรภ์จริง (True labor) ในระยะ Latent หรือ Active ซึ่งเคสนี้ยังไม่เข้าสู่กระบวนการคลอดจริง",
+                trick: "True labor = ปากมดลูกเปิดเพิ่ม + มดลูกหดรัดตัวแรงขึ้น/ถี่ขึ้น + เดินยิ่งปวด | False labor = ปากมดลูกไม่เปลี่ยน + เดินแล้วหายปวด",
+                flip_trick: "หากโจทย์ให้ประวัติว่า \"มีมูกเลือดปน (Bloody show) และปากมดลูกบางตัว (Effacement) เพิ่มขึ้นจาก 20% เป็น 60%\" แสดงว่าเข้าสู่ True labor แล้ว ต้องตอบให้ Admit หรือประเมินซ้ำ"
+            },
+            {
+                id: 3,
+                q: "ขณะที่พยาบาลกำลังช่วยทำคลอดหญิงตั้งครรภ์แรก ทารกอยู่ในท่า LOA (Left Occipito-Anterior) เมื่อมดลูกหดรัดตัว ศีรษะทารกคลอดผ่านปากช่องคลอดออกมาโดยการเงยหน้า (Extension) ทันทีที่ศีรษะคลอดพ้นออกมา พยาบาลสังเกตเห็นศีรษะทารกมีการหมุนกลับเองตามธรรมชาติ 45 องศาไปทางด้านซ้ายของมารดา กลไกนี้เรียกว่าอะไร และพยาบาลควรทำสิ่งใดเป็นอันดับต่อไป",
+                choices: [
+                    "Internal rotation; ดูดเสมหะออกจากปากและจมูกทารก",
+                    "External rotation; เตรียมทำคลอดไหล่หน้าโดยการดึงศีรษะลงเบาๆ",
+                    "Restitution; ใช้ผ้าสะอาดเช็ดตา ดูดเสมหะ และรอการหมุนต่อไป",
+                    "Expulsion; ประเมินการพันคอของสายสะดือ (Cord around neck) และทำคลอดไหล่ทันที"
+                ],
+                ans: 3,
+                correct_exp: "ทันทีที่ศีรษะทารกคลอดออกมา (ผ่านการ Extension) ศีรษะจะหมุนกลับ 45 องศาเพื่อคลายเกลียวที่คอให้กลับสู่สภาพเดิม เรียกว่า Restitution (สะบัดคอคลายเกลียว) ในจังหวะนี้การพยาบาลที่สำคัญอันดับแรกตามมาตรฐานการคลอดปกติคือ การเช็ดตา และดูดเสมหะ (Clear airway) จากปากและจมูกทารก ก่อนที่จะรอให้ทารกหมุนอีก 45 องศา (External rotation) เพื่อให้ไหล่ตั้งฉากแล้วจึงทำคลอดไหล่",
+                wrong_exp: "• ข้อ 1: Internal rotation เกิดขึ้นขณะที่ศีรษะกำลังเคลื่อนลงในช่องเชิงกราน (อยู่ข้างใน) ไม่ใช่ตอนที่คลอดออกมาแล้ว<br>• ข้อ 2: External rotation จะเกิดขึ้นตามหลัง Restitution (หมุนอีก 45 องศาเพื่อให้สัมพันธ์กับไหล่)<br>• ข้อ 4: Expulsion คือขั้นตอนการคลอดลำตัวหลังไหล่คลอดแล้ว",
+                trick: "กลไกหัวคลอด: Engagement -> Descent -> Flexion -> Internal rot. -> Extension (หัวโผล่) -> Restitution (สะบัดคลายเกลียว 45 องศา) -> External rot. (หมุนตามไหล่อีก 45 องศา) -> Expulsion (คลอดตัว)",
+                flip_trick: "ถ้าโจทย์ถามว่า \"กลไกใดทำให้ไหล่หน้าของทารกมาอยู่ใต้รอยต่อกระดูกหัวหน่าว (Symphysis pubis)\" ต้องตอบ \"External rotation\""
+            },
+            {
+                id: 4,
+                q: "หญิงครรภ์แรก อยู่ในระยะ Active phase ของการคลอด (ปากมดลูกเปิด 6 เซนติเมตร) มดลูกหดรัดตัวทุก 3 นาที นาน 45 วินาที ระดับความรุนแรงปานกลาง (Moderate) ผู้คลอดมีสีหน้าเจ็บปวด กระสับกระส่าย และเริ่มร้องไห้บอกว่า \"ทนไม่ไหวแล้ว\" สัญญาณชีพมารดาปกติ FHR 140 bpm การพยาบาลที่ เหมาะสมที่สุด เพื่อบรรเทาความเจ็บปวดแบบไม่ใช้ยา (Non-pharmacological pain relief) คือข้อใด",
+                choices: [
+                    "สอนและกระตุ้นให้ผู้คลอดเบ่งยาวๆ (Valsalva maneuver) เมื่อมดลูกมีการหดรัดตัว",
+                    "แนะนำให้ผู้คลอดหายใจแบบตื้นและเร็ว (Shallow accelerated breathing) ตลอดเวลา",
+                    "นวดคลึงบริเวณกระเบนเหน็บ (Sacral massage) และกระตุ้นให้หายใจเข้าลึกๆ ออกยาวๆ (Slow deep chest breathing) ขณะมดลูกหดรัดตัว",
+                    "ให้ผู้คลอดนอนหงายราบ (Supine position) และลูบหน้าท้องเบาๆ (Effleurage) เพื่อลดการเสียดสี"
+                ],
+                ans: 3,
+                correct_exp: "ในระยะ Active phase การจัดการความปวดด้วยวิธีธรรมชาติที่มีประสิทธิภาพคือ การนวดลดความเจ็บปวด (Sacral massage ช่วยลด Referred pain ที่หลัง) ร่วมกับการหายใจแบบ Slow deep chest breathing เพื่อเพิ่มออกซิเจนและเบี่ยงเบนความสนใจ",
+                wrong_exp: "• ข้อ 1: ห้ามเบ่งคลอดในระยะที่ปากมดลูกยังเปิดไม่หมด (6 cm) เพราะจะทำให้ปากมดลูกบวม (Cervical edema) และฉีกขาดได้<br>• ข้อ 2: การหายใจตื้นและเร็วตลอดเวลา จะทำให้เกิดภาวะ Hyperventilation (คาร์บอนไดออกไซด์ในเลือดต่ำ) มารดาจะชาปลายมือปลายเท้า<br>• ข้อ 4: การนอนหงายราบ (Supine) ในหญิงเจ็บครรภ์อาจกดทับเส้นเลือดดำใหญ่ (Supine hypotensive syndrome) ควรให้นอนศีรษะสูงหรือตะแคง",
+                trick: "Latent/Active phase = หายใจลึกยาว (Slow deep chest) + ลูบท้อง/นวดหลัง | Transition phase (8-10 cm) = หายใจหอบสลับเป่าปาก (Pant-blow) เพื่อกันการอยากเบ่งก่อนเวลา",
+                flip_trick: "ถ้าโจทย์บอกว่ามารดามีอาการ \"ชาปลายมือปลายเท้า หน้ามืด\" (Hyperventilation) การพยาบาลแรกคือ ให้มารดาหายใจในถุงกระดาษ หรือทำมือเป็นรูปกรวยครอบจมูกปาก (Cupped hands)"
+            },
+            {
+                id: 5,
+                q: "จากการประเมินกราฟบันทึกการคลอด (Partograph) ของหญิงตั้งครรภ์แรก พบว่าเมื่อ 2 ชั่วโมงที่แล้ว ปากมดลูกเปิด (Cervical dilatation) 6 เซนติเมตร ปัจจุบันตรวจภายในซ้ำพบว่าปากมดลูกยังคงเปิด 6 เซนติเมตรเท่าเดิม การหดรัดตัวของมดลูกสม่ำเสมอดี (Interval 3 min, Duration 50 sec, Strong) Station 0 ผล EFM พบ Early deceleration จากข้อมูลดังกล่าว ผู้คลอดรายนี้มีภาวะผิดปกติใด และการพยาบาลที่สำคัญอันดับแรก คือข้อใด",
+                choices: [
+                    "Protracted active phase; แนะนำให้ผู้คลอดลุกเดิน (Ambulation) เพื่อกระตุ้นการเคลื่อนลงของทารก",
+                    "Secondary arrest of dilatation; ประเมินกระเพาะปัสสาวะและรายงานแพทย์เพื่อประเมินความสมส่วนของเชิงกรานและศีรษะทารก (CPD)",
+                    "Prolonged latent phase; ดูแลให้สารน้ำ IV fluid ตามแผนการรักษาเพื่อเพิ่มพลังงาน",
+                    "Failure of descent; จัดท่ามารดานอนตะแคงซ้ายและเตรียมยา Oxytocin เพื่อกระตุ้นมดลูก"
+                ],
+                ans: 2,
+                correct_exp: "การที่ปากมดลูกเปิดถึงระยะ Active phase (4-5 cm ขึ้นไป) แล้ว แต่ ไม่มีความก้าวหน้าของการเปิดขยายเลยเป็นเวลา 2 ชั่วโมงขึ้นไป เรียกว่า Secondary arrest of dilatation สาเหตุหลักมักเกิดจาก Cephalopelvic disproportion (CPD) หรือกระเพาะปัสสาวะเต็ม การพยาบาลเบื้องต้นคือตรวจสอบว่ากระเพาะปัสสาวะเต็มหรือไม่ (ถ้าเต็มให้สวน) และรายงานแพทย์ประเมิน CPD ทันที (ข้อนี้มดลูกหดรัดตัวดีแล้ว จึงไม่ใช่ปัญหา Power)",
+                wrong_exp: "• ข้อ 1: Protracted active phase คือปากมดลูกเปิดช้ากว่าเกณฑ์ (<1.2 cm/hr ในครรภ์แรก) แต่ในเคสนี้คือ \"หยุดนิ่ง\" (Arrest)<br>• ข้อ 3: พ้นระยะ Latent มาแล้ว (เปิด 6 cm คือ Active)<br>• ข้อ 4: Failure of descent คือส่วนนำไม่เคลื่อนต่ำลงเลยในระยะเวลากำหนด แต่ปัญหาหลักในโจทย์คือปากมดลูกหยุดเปิด และไม่ควรให้ Oxytocin เพิ่มเพราะมดลูกหดรัดตัวแรงดีแล้ว (Strong) เสี่ยงมดลูกแตก",
+                trick: "Protracted = เปิดช้า | Arrest = หยุดเปิด (ไม่มีการเปลี่ยนแปลงเกิน 2 ชม. ใน Active phase) -> คิดถึง CPD เสมอ ห้ามเร่งคลอดจนกว่าแพทย์จะประเมิน",
+                flip_trick: "ถ้าโจทย์ให้ผล EFM เป็น \"Late deceleration\" (ทารกขาดออกซิเจน) การพยาบาลอันดับแรกจะเปลี่ยนเป็น ให้ออกซิเจน จัดนอนตะแคงซ้าย และรายงานแพทย์ทันที (Intrauterine resuscitation)"
+            },
+            {
+                id: 6,
+                q: "หญิงครรภ์ที่ 2 เข้าสู่ระยะที่ 2 ของการคลอด (Second stage of labor) ตรวจภายในปากมดลูกเปิดหมด (10 เซนติเมตร) ถุงน้ำคร่ำแตก (Spontaneous rupture of membranes) น้ำคร่ำใส Station +2 มารดามีอาการอยากเบ่งมาก พยาบาลควรให้คำแนะนำการเบ่งคลอดที่ ถูกต้องและมีประสิทธิภาพที่สุด อย่างไร",
+                choices: [
+                    "\"เมื่อมดลูกเริ่มแข็งตัว ให้คุณแม่สูดลมหายใจเข้าลึกๆ กลั้นหายใจ คางชิดอก และเบ่งลงก้นยาวๆ จนกว่ามดลูกจะคลายตัว\"",
+                    "\"ให้คุณแม่เบ่งแรงๆ ต่อเนื่องตลอดเวลา แม้ว่ามดลูกจะไม่มีการหดรัดตัว เพื่อให้ศีรษะทารกคลอดออกมาโดยเร็ว\"",
+                    "\"เมื่อมดลูกแข็งตัว ให้คุณแม่ร้องเปล่งเสียงดังๆ ออกมาพร้อมกับการเบ่ง เพื่อช่วยระบายความเจ็บปวด\"",
+                    "\"ให้คุณแม่หายใจแบบหอบสั้นๆ (Panting) ขณะมดลูกหดรัดตัว และเบ่งเฉพาะช่วงที่มดลูกคลายตัวเท่านั้น\""
+                ],
+                ans: 1,
+                correct_exp: "วิธีการเบ่งคลอดที่มีประสิทธิภาพ (Effective bearing down) ต้องทำร่วมกับจังหวะที่มดลูกมีการหดรัดตัว (Uterine contraction) โดยสูดลมหายใจเข้าลึกๆ กลั้นไว้ (เพิ่มแรงดันในช่องท้อง) ก้มหน้าคางชิดอก (เพิ่มแรงดันส่งลงล่าง) ดึงเข่าเข้าหาลำตัว และเบ่งลงไปทางทวารหนักค้างไว้ประมาณ 6-10 วินาทีต่อครั้ง",
+                wrong_exp: "• ข้อ 2: การเบ่งตอนมดลูกคลายตัว ทำให้มารดาหมดแรงฟรี (Maternal exhaustion) และอาจทำให้ปากมดลูกบวม<br>• ข้อ 3: การเปล่งเสียงร้องดังๆ ลมจะออกทางปาก แรงดันในช่องท้องจะลดลง ทำให้แรงเบ่งไม่มีประสิทธิภาพ<br>• ข้อ 4: การหายใจแบบ Panting ใช้เพื่อ \"ชะลอการเบ่ง\" (เมื่อเห็นหัวทารก Crowning เพื่อป้องกันฝีเย็บฉีกขาดรุนแรง) ไม่ใช่ใช้เพื่อกระตุ้นการเบ่ง",
+                trick: "เบ่งเมื่อมดลูกบีบ -> หายใจลึก -> กลั้นลม -> คางชิดอก -> เบ่งลงก้น (ห้ามร้อง ห้ามเบ่งตอนมดลูกคลาย)",
+                flip_trick: "หากโจทย์ระบุว่า \"มองเห็นศีรษะทารกโผล่พ้นช่องคลอดและไม่ผลุบกลับเข้าไป (Crowning) เส้นผ่าศูนย์กลางประมาณ 5 ซม.\" พยาบาลต้องเปลี่ยนคำแนะนำเป็น \"หยุดเบ่ง แล้วหายใจหอบสั้นๆ ทางปาก (Panting)\" เพื่อป้องกันฝีเย็บฉีกขาดถึงหูรูดทวารหนัก"
+            },
+            {
+                id: 7,
+                q: "ขณะที่ศีรษะทารกกำลังเคลื่อนผ่านปากช่องคลอด (Crowning) พยาบาลผดุงครรภ์ต้องการทำคลอดศีรษะทารกอย่างนุ่มนวลเพื่อป้องกันการฉีกขาดของฝีเย็บ (Perineal tear) โดยใช้มือซ้ายกดบริเวณเหนือศีรษะทารก (Occiput) เพื่อควบคุมการเงยหน้าของศีรษะ และใช้มือขวารองรับฝีเย็บพร้อมกับใช้นิ้วมือกดที่บริเวณคางของทารกผ่านทางฝีเย็บให้ค่อยๆ เงยขึ้น เทคนิคการทำคลอดนี้เรียกว่าอะไร",
+                choices: [
+                    "Valsalva maneuver",
+                    "Modified Ritgen's maneuver",
+                    "Brandt-Andrews maneuver",
+                    "McRoberts maneuver"
+                ],
+                ans: 2,
+                correct_exp: "Modified Ritgen's maneuver คือเทคนิคมาตรฐานในการทำคลอดศีรษะทารก เพื่อควบคุมไม่ให้ศีรษะทารกเงย (Extension) เร็วเกินไป โดยมือหนึ่งควบคุมศีรษะ (ต้านการเงย) อีกมือหนึ่ง Support ฝีเย็บและช่วยดันคางทารกให้ค่อยๆ เงยขึ้นเมื่อถึงจังหวะที่เหมาะสม ช่วยป้องกันการฉีกขาดของฝีเย็บได้ดี",
+                wrong_exp: "• ข้อ 1: Valsalva maneuver คือเทคนิคการเบ่งโดยการกลั้นหายใจ (ใช้ตอนเบ่งคลอด ไม่ใช่เทคนิคทำคลอดของพยาบาล)<br>• ข้อ 3: Brandt-Andrews maneuver คือเทคนิคการทำคลอดรก (ทดสอบการลอกตัวและดึงสายสะดือ)<br>• ข้อ 4: McRoberts maneuver คือท่าที่มารดางอเข่าชิดอกให้มากที่สุด ใช้สำหรับช่วยเหลือภาวะคลอดติดไหล่ (Shoulder dystocia)",
+                trick: "Ritgen = ทำคลอดหัวทารก (Save ฝีเย็บ) / Brandt-Andrews = ทำคลอดรก / McRoberts = แก้คลอดติดไหล่",
+                flip_trick: "ถ้าข้อสอบถามถึงการประเมินแผลฉีกขาด \"หากแผลฉีกขาดผ่านกล้ามเนื้อหูรูดทวารหนัก (Anal sphincter) แต่ยังไม่ทะลุเยื่อบุลำไส้ตรง\" จะจัดเป็น Laceration ระดับใด คำตอบคือ Third-degree perineal tear."
+            },
+            {
+                id: 8,
+                q: "ภายหลังทารกคลอดได้ 10 นาที พยาบาลสังเกตพบว่าผู้คลอดมีเลือดสดไหลออกทางช่องคลอดประมาณ 40 ml (Vulvar sign) สายสะดือที่ยื่นพ้นปากช่องคลอดมีลักษณะเหี่ยวและเลื่อนต่ำลงมาประมาณ 10 เซนติเมตร (Cord sign) และเมื่อคลำหน้าท้องพบว่ามดลูกมีลักษณะกลมแข็ง เลื่อนลอยสูงขึ้นเหนือระดับสะดือเอียงไปทางขวาเล็กน้อย (Uterine sign) การพยาบาลที่ ถูกต้องที่สุดเป็นอันดับแรก คือข้อใด",
+                choices: [
+                    "คลึงยอดมดลูก (Fundal massage) ทันทีเพื่อกระตุ้นให้รกลอกตัวสมบูรณ์",
+                    "สวนปัสสาวะทิ้ง (Catheterization) ก่อนทำการคลอดรก เนื่องจากกระเพาะปัสสาวะเต็ม",
+                    "แจ้งให้ผู้คลอดเบ่งพร้อมกับดึงสายสะดือ (Cord traction) ทันทีเพื่อป้องกันตกเลือด",
+                    "ตรวจสอบการลอกตัวของรกด้วยวิธี Modified Brandt-Andrews maneuver ก่อนทำคลอดรก"
+                ],
+                ans: 4,
+                correct_exp: "อาการทั้ง 3 อย่าง (Vulvar sign, Cord sign, Uterine sign) เป็นเครื่องหมายแสดงว่า \"รกมีการลอกตัวแล้ว (Placental separation)\" ขั้นตอนต่อไปตามมาตรฐานก่อนดึงสายสะดือเพื่อทำคลอดรก คือต้องตรวจสอบให้แน่ใจ 100% ว่ารกลอกตัวสมบูรณ์และหลุดลงมาอยู่ใน Lower uterine segment หรือ Vagina แล้ว โดยใช้การทดสอบ Modified Brandt-Andrews (กดเหนือหัวหน่าวเพื่อดันมดลูกขึ้น ถ้ารกลอกแล้วสายสะดือจะไม่ผลุบตามมดลูกขึ้นไป) จากนั้นจึงทำคลอดรก",
+                wrong_exp: "• ข้อ 1: ห้ามคลึงยอดมดลูกอย่างรุนแรงก่อนรกลอกตัวสมบูรณ์และคลอดออกมา เพราะอาจทำให้การลอกตัวผิดปกติ หรือเกิดมดลูกปลิ้น (Uterine inversion)<br>• ข้อ 2: มดลูกที่เอียงไปทางขวาอาจเกิดจากกระเพาะปัสสาวะเต็มได้จริง แต่เมื่อมี Sign ของรกลอกตัวชัดเจน ควรดำเนินการทำคลอดรกก่อน ไม่จำเป็นต้องเสียเวลาสวนปัสสาวะในนาทีนี้ เว้นแต่รกจะไม่ออกเนื่องจากถูกขวาง<br>• ข้อ 3: การดึงสายสะดือโดยไม่ตรวจสอบและไม่ใช้มือกดต้านเหนือหัวหน่าว (Counter traction) อาจทำให้สายสะดือขาด หรือมดลูกปลิ้นได้",
+                trick: "รกลอกตัวดู 3 Sign (เลือดไหล, สายสะดือยาวขึ้น, มดลูกกลมลอย) -> ทดสอบ (Brandt-Andrews) -> ทำคลอดรก -> คลึงมดลูก",
+                flip_trick: "หากโจทย์ระบุว่า \"ทดสอบ Brandt-Andrews แล้วสายสะดือผลุบตามมดลูกกลับเข้าไปในช่องคลอด\" แปลว่า รกยังไม่ลอกตัว ห้ามดึงเด็ดขาด ต้องรอต่อไป"
+            },
+            {
+                id: 9,
+                q: "หญิงหลังคลอดบุตรคนที่ 3 ทารกน้ำหนัก 3,800 กรัม อยู่ในระยะ 1 ชั่วโมงแรกหลังคลอด (Fourth stage of labor) พยาบาลประเมินพบสัญญาณชีพ BP 100/60 mmHg, HR 102 ครั้ง/นาที คลำยอดมดลูกพบว่านุ่ม ไม่แข็งตัว (Boggy uterus) ระดับยอดมดลูกอยู่ระดับสะดือ มีเลือดออกทางช่องคลอด (Lochia rubra) ชุ่มแผ่นผ้าอนามัย 2 แผ่นภายใน 30 นาที การพยาบาลที่ สำคัญที่สุดอันดับแรก (First priority) คือข้อใด",
+                choices: [
+                    "ดูแลให้ผู้คลอดปัสสาวะ หรือสวนปัสสาวะทิ้ง (Catheterization)",
+                    "ประเมินการฉีกขาดของช่องคลอด (Laceration of birth canal) และรายงานแพทย์",
+                    "คลึงยอดมดลูก (Fundal massage) ทันทีจนกว่ามดลูกจะหดรัดตัวแข็ง",
+                    "ดูแลให้ยา Oxytocin 20 unit ผสมในสารน้ำ IV rate 120 ml/hr ตามแผนการรักษา"
+                ],
+                ans: 3,
+                correct_exp: "อาการมดลูกนุ่ม (Boggy uterus) และมีเลือดออกมาก เป็นอาการแสดงของภาวะตกเลือดหลังคลอดจากมดลูกหดรัดตัวไม่ดี (Uterine atony) ซึ่งเป็นสาเหตุอันดับ 1 ของ PPH สาเหตุส่งเสริมในเคสนี้คือ ครรภ์ที่ 3 และทารกตัวโต การพยาบาลที่ให้ผลเร็วที่สุดและต้องทำเป็นอันดับแรกทันทีคือ \"การคลึงยอดมดลูก (Fundal massage)\" เพื่อกระตุ้นกล้ามเนื้อมดลูกให้หดรัดตัวและบีบหลอดเลือดที่ฉีกขาด",
+                wrong_exp: "• ข้อ 1, 4: การสวนปัสสาวะและการให้ยา Oxytocin เป็นขั้นตอนที่ต้องทำตามมาหลังจากหรือพร้อมๆ กับการคลึงมดลูก แต่ Action ที่มือพยาบาลต้องทำทันทีวินาทีแรกที่คลำเจอมดลูกนิ่มคือการคลึง<br>• ข้อ 2: การประเมิน Laceration จะนึกถึงก็ต่อเมื่อ \"มดลูกแข็งตัวดีแล้ว แต่ยังมีเลือดออกสดๆ ไหลตลอดเวลา\"",
+                trick: "ตกเลือดหลังคลอด -> คลำมดลูกก่อนเสมอ -> ถ้านิ่ม (Uterine atony) = คลึงมดลูก + ให้ยาหดรัดมดลูก | ถ้าแข็งตัวดี (Trauma/Laceration) = หาแผลฉีกขาด",
+                flip_trick: "ถ้าโจทย์ระบุว่า \"คลึงมดลูกจนแข็งดีแล้ว แต่ยังมีเลือดแดงสดไหลออกมาเป็นสาย (Trickling) ตลอดเวลา\" คำตอบจะเปลี่ยนเป็น \"ข้อ 2: ประเมินการฉีกขาดของช่องคลอด\" ทันที (Trauma)"
+            },
+            {
+                id: 10,
+                q: "ทารกแรกเกิดเพศชาย คลอดปกติครบกำหนด มารดามีประวัติน้ำคร่ำแตกก่อนเจ็บครรภ์ (PROM) 18 ชั่วโมง เมื่อทารกคลอดออกมาวินาทีแรก พยาบาลนำมาวางบนเครื่องอุ่น (Radiant warmer) เช็ดตัวแห้ง ประเมินลักษณะที่นาทีแรก (1 minute) พบว่า ทารกมีลำตัวสีชมพูแต่ปลายมือปลายเท้าเขียว (Acrocyanosis), อัตราการเต้นของหัวใจ 90 ครั้ง/นาที, ร้องเสียงเบาและมีลักษณะหายใจเฮือก (Gasping), แขนขางอเล็กน้อย (Some flexion), เมื่อใช้ลูกสูบยางแดงดูดเสมหะทารกมีการขมวดคิ้ว (Grimace) จากผลการประเมิน ทารกรายนี้มีคะแนน APGAR Score เท่าใด และควรได้รับการพยาบาลที่ สำคัญที่สุด อย่างไร",
+                choices: [
+                    "4 คะแนน; เช็ดตัวให้แห้งอย่างรวดเร็ว กระตุ้นการหายใจ และให้ออกซิเจน free flow",
+                    "5 คะแนน; ให้การช่วยเหลือด้วยการช่วยหายใจด้วยแรงดันบวก (Positive Pressure Ventilation: PPV) ทันที",
+                    "5 คะแนน; ดูดเสมหะ (Suction) อย่างต่อเนื่องจนกว่าทางเดินหายใจจะโล่ง และประเมินซ้ำใน 5 นาที",
+                    "6 คะแนน; ประเมินลักษณะและสีของน้ำคร่ำเพิ่มเติม และรายงานกุมารแพทย์"
+                ],
+                ans: 2,
+                correct_exp: "การคำนวณ APGAR:<br>A (Appearance) สีผิว: ลำตัวชมพู ปลายมือปลายเท้าเขียว = 1 คะแนน<br>P (Pulse) ชีพจร: 90 ครั้ง/นาที (< 100 bpm) = 1 คะแนน<br>G (Grimace) การตอบสนอง: ขมวดคิ้วเมื่อถูกกระตุ้น = 1 คะแนน<br>A (Activity) ความตึงตัวของกล้ามเนื้อ: แขนขางอเล็กน้อย = 1 คะแนน<br>R (Respiration) การหายใจ: หายใจเฮือก (Gasping) / ร้องเบา = 1 คะแนน<br>รวม = 5 คะแนน (ภาวะ Asphyxia ปานกลาง)<br>การพยาบาล (ตามแนวทาง NRP ล่าสุด): ทารกที่มีภาวะหยุดหายใจ (Apnea) หรือหายใจเฮือก (Gasping) หรืออัตราการเต้นของหัวใจ < 100 ครั้ง/นาที ภายหลังขั้นตอนเบื้องต้น (Initial steps: ให้อบอุ่น เช็ดตัว เคลียร์ทางเดินหายใจ) ข้อบ่งชี้ที่ต้องทำทันทีคือการทำ PPV (Positive Pressure Ventilation) ภายใน 1 นาทีแรก (The Golden Minute)",
+                wrong_exp: "• ข้อ 1 และ 4: คำนวณคะแนนผิด<br>• ข้อ 3: การ Suction ต่อเนื่องนานๆ จะกระตุ้น Vagal reflex ยิ่งทำให้หัวใจเต้นช้าลงและขาดออกซิเจนหนักขึ้น เมื่อ HR<100 และมี Gasping ต้อง PPV",
+                trick: "ทริคการจำ (APGAR): HR: 0(ไม่มี), 1(<100), 2(>100) | Resp: 0(ไม่หายใจ), 1(หายใจช้า/Gasping), 2(ร้องเสียงดัง) | Muscle: 0(อ่อนปวกเปียก), 1(งอเล็กน้อย), 2(เคลื่อนไหวดี) | Reflex: 0(นิ่ง), 1(แสยะหน้า/ขมวดคิ้ว), 2(ร้องไอจาม/ปัดป้อง) | Color: 0(เขียว/ซีดทั้งตัว), 1 (ปลายมือเท้าเขียว), 2(ชมพูทั้งตัว). ทริค NRP: HR<100 หรือ Gasping -> PPV เสมอ",
+                flip_trick: "ถ้าโจทย์บอกว่าประเมิน HR ได้ 50 ครั้ง/นาที หลังทำ PPV ไปแล้ว 30 วินาทีอย่างมีประสิทธิภาพ คำตอบการพยาบาลต่อไปคือ \"เริ่มทำการนวดหัวใจ (Chest compression) ร่วมกับ PPV (อัตราส่วน 3:1)\""
+            },
+            {
+                id: 11,
+                q: "หญิงตั้งครรภ์ 38 สัปดาห์ มาตรวจด้วยอาการลูกดิ้นน้อยลง (Fetal movement count < 10 ครั้ง/วัน) พยาบาลทำการตรวจ Non-stress test (NST) เป็นเวลา 20 นาที พบว่าอัตราการเต้นของหัวใจทารกพื้นฐาน (Baseline FHR) อยู่ที่ 130 ครั้ง/นาที, ความแปรปรวน (Moderate variability) ปกติ แต่ ไม่พบการเพิ่มขึ้นของอัตราการเต้นของหัวใจทารก (FHR acceleration) เลย พยาบาลควรให้การพยาบาลที่เหมาะสมที่สุดอันดับแรกคือข้อใด",
+                choices: [
+                    "แปลผลว่าทารกอยู่ในภาวะคับขัน (Non-reactive NST) และเตรียมผู้ป่วยผ่าตัดคลอดฉุกเฉิน (C/S)",
+                    "อธิบายให้มารดาทราบว่าผลปกติ (Reactive NST) และให้กลับบ้านไปนับลูกดิ้นต่อ",
+                    "ใช้เครื่องกระตุ้นด้วยเสียง (Vibroacoustic stimulation) หรือให้มารดาดื่มน้ำหวานและทำ NST ต่ออีก 20 นาที",
+                    "เตรียมส่งตรวจ Contraction stress test (CST) ทันทีเพื่อประเมินการทำงานของรก"
+                ],
+                ans: 3,
+                correct_exp: "ผล NST เบื้องต้นที่ไม่มี Acceleration ใน 20 นาทีแรก อาจเกิดจากทารกในครรภ์กำลังอยู่ในช่วง \"หลับ\" (Fetal sleep cycle ซึ่งปกติใช้เวลาประมาณ 20-40 นาที) ดังนั้นพยาบาลยังไม่สามารถแปลผลว่าผิดปกติได้ทันที ต้องทำการกระตุ้นทารก (เช่น ปลุกด้วยเสียง หรือให้มารดาดื่มน้ำหวาน/ทานอาหาร) และขยายเวลาตรวจ NST ต่อไปอีก 20 นาที เพื่อดูว่าทารกตื่นแล้วมี Acceleration หรือไม่",
+                wrong_exp: "• ข้อ 1: การด่วนสรุปว่าทารกวิกฤตโดยไม่ปลุกก่อน เป็นการตัดสินใจที่เร็วเกินไป<br>• ข้อ 2: ไม่มี Acceleration เลย ไม่สามารถแปลผลว่า Reactive (ปกติ) ได้<br>• ข้อ 4: การทำ CST เป็นขั้นตอนถัดไปหากทำ NST รวม 40 นาทีแล้วยังได้ผล Non-reactive จริงๆ แต่ไม่ใช่ First action ในนาทีนี้",
+                trick: "NST 20 นาทีแรกไม่ขึ้น (No acceleration) -> อย่าเพิ่งตกใจ ลูกอาจหลับ -> ปลุก (สั่น/กินหวาน/เปลี่ยนท่า) -> ตรวจต่ออีก 20 นาที -> ถ้ารวม 40 นาทียังไม่ขึ้น = Non-reactive ของจริง",
+                flip_trick: "ถ้าโจทย์ให้ผล NST ว่าเป็น Non-reactive จริงๆ (หลังทำ 40 นาทีแล้ว) การพยาบาลขั้นต่อไปคือ การทำ BPP (Biophysical profile) หรือ CST เพื่อประเมินเชิงลึก"
+            },
+            {
+                id: 12,
+                q: "หญิงตั้งครรภ์ 34 สัปดาห์ G1P0 มีภาวะครรภ์เป็นพิษรุนแรง (Severe preeclampsia) ได้รับสารละลาย 10% Magnesium Sulfate (MgSO4) ทางหลอดเลือดดำ (IV) จากการประเมินอาการล่าสุดพบว่า BP 140/90 mmHg, HR 88 ครั้ง/นาที, อัตราการหายใจ (RR) 10 ครั้ง/นาที, Deep tendon reflex (DTR) +1, และ Urine output 15 ml/hr ผล Lab: Serum Magnesium 9.0 mEq/L การพยาบาลที่ สำคัญที่สุดและต้องทำทันที คือข้อใด",
+                choices: [
+                    "ปรับลดอัตราการให้ยา MgSO4 ลงครึ่งหนึ่ง และรายงานแพทย์",
+                    "หยุดการให้ยา MgSO4 (Off IV) ทันที และเตรียม 10% Calcium gluconate ฉีดเข้าหลอดเลือดดำช้าๆ",
+                    "สวนค้างสายสวนปัสสาวะ (Retained Foley catheter) เพื่อประเมิน I/O อย่างใกล้ชิด",
+                    "ให้ออกซิเจน Cannula 3 LPM และจัดท่านอนตะแคงซ้าย"
+                ],
+                ans: 2,
+                correct_exp: "ผู้ป่วยรายนี้มี ภาวะพิษจากยาแมกนีเซียม (Magnesium toxicity) อย่างชัดเจน สังเกตจาก 3 อาการหลัก: 1) หายใจช้าลง < 12 ครั้ง/นาที 2) ปัสสาวะออกน้อย < 30 ml/hr และ 3) ระดับ Serum Mg สูงกว่าระดับการรักษา (Therapeutic level คือ 4-7 mEq/L แต่เคสนี้ 9.0 mEq/L) เมื่อพบภาวะเป็นพิษ สิ่งแรกที่พยาบาลต้องทำเพื่อช่วยชีวิตคือ หยุดยาต้านชักตัวนี้ทันที และเตรียมยาต้านพิษ (Antidote) คือ 10% Calcium gluconate ให้แพทย์",
+                wrong_exp: "• ข้อ 1: เป็นพิษแล้วต้อง \"หยุดยา\" ไม่ใช่แค่ \"ลดยา\"<br>• ข้อ 3 และ 4: เป็นเพียงการพยาบาลประคับประคอง ไม่ใช่วิธีแก้ปัญหาจากภาวะพิษของยาที่เป็นต้นเหตุ",
+                trick: "อาการพิษ MgSO4 ท่องว่า \"BURP\" -> Blood pressure drop, Urine < 30 ml/hr, Respiratory rate < 12/min, Patellar reflex absent (DTR 0) -> เจอ 1 ในนี้ = STOP ยา + ฉีด Calcium gluconate!",
+                flip_trick: "หากข้อสอบถามถึงการประเมินผลข้างเคียงของยา Terbutaline (ยายับยั้งการเจ็บครรภ์คลอดก่อนกำหนด) สิ่งที่ต้องเฝ้าระวังสูงสุดคือ \"ใจสั่น หัวใจเต้นเร็ว (Tachycardia > 120 bpm) และระดับโพแทสเซียมในเลือดต่ำ (Hypokalemia)\""
+            },
+            {
+                id: 13,
+                q: "วัยรุ่นหญิงอายุ 15 ปี ครรภ์แรก อายุครรภ์ 39 สัปดาห์ มาโรงพยาบาลด้วยอาการเจ็บครรภ์คลอดสม่ำเสมอ ตรวจภายในปากมดลูกเปิด 5 เซนติเมตร Station -2 จากสถิติและลักษณะทางสรีรวิทยาของมารดาวัยรุ่น ภาวะแทรกซ้อนในระยะคลอดที่พยาบาลผดุงครรภ์ต้องเฝ้าระวังอย่างใกล้ชิดและมีโอกาสพบได้บ่อยที่สุดเมื่อเทียบกับหญิงวัยเจริญพันธุ์ปกติ คือภาวะใด",
+                choices: [
+                    "รกลอกตัวก่อนกำหนด (Abruptio placenta)",
+                    "สัดส่วนศีรษะทารกและเชิงกรานไม่ได้สัดส่วนกัน (Cephalopelvic disproportion: CPD)",
+                    "รกเกาะต่ำ (Placenta previa)",
+                    "เบาหวานขณะตั้งครรภ์ (Gestational diabetes mellitus)"
+                ],
+                ans: 2,
+                correct_exp: "หญิงตั้งครรภ์วัยรุ่น (Teenage pregnancy) ที่อายุ < 19 ปี (โดยเฉพาะ 15 ปีลงมา) ร่างกายและโครงสร้างกระดูกเชิงกรานยังเจริญเติบโตไม่เต็มที่ (Pelvic immaturity) ทำให้ในระยะคลอดมีความเสี่ยงสูงมากที่จะเกิดภาวะ CPD คลอดติดขัด (Obstructed labor) ซึ่งสอดคล้องกับโจทย์ที่เข้าสู่ Active phase แล้วแต่ทารกยังอยู่สูง (Station -2)",
+                wrong_exp: "• ข้อ 1, 3 และ 4 เป็นภาวะแทรกซ้อนที่มักพบในสตรีตั้งครรภ์อายุมาก (Elderly gravida อายุ > 35 ปีขึ้นไป) หรือหญิงที่ผ่านการตั้งครรภ์มาแล้วหลายครั้ง (Multipara)",
+                trick: "วัยรุ่น (อายุน้อย) กระดูกยังโตไม่สุด = เสี่ยง CPD / ผู้สูงอายุ (อายุเยอะ > 35) หลอดเลือดและเซลล์เริ่มเสื่อม = เสี่ยง PIH, GDM, Down syndrome, รกเกาะผิดปกติ",
+                flip_trick: "ถ้าเปลี่ยนโจทย์เป็นมารดาอายุ 40 ปี (Elderly gravida) และถามถึงความเสี่ยงสำคัญที่ทารกต้องได้รับการประเมินตั้งแต่อายุครรภ์ 14-16 สัปดาห์ คำตอบจะเป็น \"การตรวจคัดกรองความผิดปกติของโครโมโซม เช่น Down syndrome (Fetal anomalies) ด้วยวิธี Amniocentesis\""
+            },
+            {
+                id: 14,
+                q: "หญิงตั้งครรภ์ครรภ์แรก อายุครรภ์ 10 สัปดาห์ มีอาการคลื่นไส้อาเจียนอย่างรุนแรง ดื่มน้ำและรับประทานอาหารไม่ได้เลย น้ำหนักตัวลดลง 3 กิโลกรัมใน 1 สัปดาห์ ผลการตรวจปัสสาวะพบ Ketone (+++) ผลเลือดพบ Serum Potassium 3.0 mEq/L, Sodium 132 mEq/L ข้อใดคือเป้าหมายการพยาบาลที่ สำคัญและเร่งด่วนที่สุดอันดับแรก ในผู้ป่วยรายนี้",
+                choices: [
+                    "การบรรเทาอาการคลื่นไส้อาเจียนโดยการให้ยา Antiemetic ตามแผนการรักษา",
+                    "การให้สุขศึกษาเกี่ยวกับการแบ่งมื้ออาหารเป็นมื้อเล็กๆ (Small frequent meals) และหลีกเลี่ยงอาหารมัน",
+                    "การแก้ไขภาวะขาดน้ำและความไม่สมดุลของอิเล็กโทรไลต์ โดยดูแลให้สารน้ำทางหลอดเลือดดำอย่างเพียงพอ",
+                    "การประเมินสภาพจิตใจและลดความวิตกกังวลเกี่ยวกับการตั้งครรภ์"
+                ],
+                ans: 3,
+                correct_exp: "ผู้ป่วยได้รับการวินิจฉัยเป็น Hyperemesis gravidarum แบบรุนแรง มีภาวะขาดน้ำ (Dehydration) เลือดเป็นกรด/ขาดสารอาหาร (Urine ketone 3+) และมีภาวะโพแทสเซียมในเลือดต่ำ (Hypokalemia: K<3.5 mEq/L) ซึ่งภาวะ Hypokalemia อาจทำให้เกิดหัวใจเต้นผิดจังหวะและเป็นอันตรายถึงชีวิตได้ ดังนั้น \"Medical/Nursing Priority\" อันดับ 1 คือการทดแทนสารน้ำและอิเล็กโทรไลต์ทาง IV fluid ทันที",
+                wrong_exp: "• ข้อ 1: การให้ยาลดอาเจียนสำคัญรองลงมา ต้องแก้ภาวะ Shock/Dehydration ก่อน<br>• ข้อ 2: การแนะนำอาหารเป็นสิ่งที่ทำได้เมื่อผู้ป่วยอาการดีขึ้นและเริ่มรับประทานอาหารทางปากได้แล้ว (ปัจจุบัน NPO อยู่)<br>• ข้อ 4: การดูแลจิตใจสำคัญ แต่เรื่อง Physiologic need ที่คุกคามชีวิตต้องมาก่อน (Airway, Breathing, Circulation & Electrolyte)",
+                trick: "แพ้ท้องรุนแรง (Hyperemesis) -> อ้วกจนตัวแห้ง -> ขาดน้ำ + ขาด K + มีคีโตน -> พยาบาลต้องเติม IV fluid (มักเป็น 5%DN/2 หรือ NSS ผสม KCL) เป็นอันดับแรก!",
+                flip_trick: "กรณีถามสเต็ปการดูแลต่อเนื่อง (เมื่อเริ่มกินอาหารได้): หากโจทย์เปลี่ยนสถานการณ์เป็น \"ผู้ป่วยได้รับสารน้ำทาง IV จนอาการดีขึ้น ปัสสาวะไม่มีคีโตน (Ketone negative) และแพทย์อนุญาตให้เริ่มรับประทานอาหารทางปากได้\" การพยาบาลที่สำคัญที่สุดเพื่อป้องกันการอาเจียนซ้ำคือ \"แนะนำให้รับประทานอาหารแห้งๆ ย่อยง่ายและมีคาร์โบไฮเดรตสูง เช่น แครกเกอร์ 1-2 ชิ้น หรือขนมปังปิ้ง ก่อนลุกจากเตียงในตอนเช้าประมาณ 15-20 นาที\" และทริคสำคัญคือ \"ให้ดื่มน้ำระหว่างมื้ออาหาร ห้ามดื่มน้ำพร้อมมื้ออาหารเด็ดขาด\" เพราะน้ำจะไปเพิ่มปริมาตรในกระเพาะและกระตุ้นให้อาเจียน"
+            },
+            {
+                id: 15,
+                q: "หญิงตั้งครรภ์ครรภ์ที่ 2 อายุครรภ์ 36 สัปดาห์ มาตรวจตามนัด แจ้งพยาบาลว่ามีอาการปวดศีรษะบริเวณท้ายทอยรุนแรง ตาพร่ามัว และจุกแน่นลิ้นปี่ พยาบาลวัดความดันโลหิตได้ 165/115 mmHg ตรวจพบ Urine protein (+++) ผลแล็บเบื้องต้น: Platelet 85,000/mm3, AST 120 U/L, ALT 115 U/L การพยาบาลที่ สำคัญที่สุดอันดับแรก ในการรับใหม่ที่ห้องคลอดคือข้อใด",
+                choices: [
+                    "เตรียมความพร้อมสำหรับทำคลอดฉุกเฉินด้วยวิธีผ่าตัด (Cesarean section) ทันทีเพื่อยุติการตั้งครรภ์",
+                    "จัดให้นอนพักในห้องที่เงียบสงบ แสงสว่างน้อย (Dark, quiet room) และเตรียมอุปกรณ์ป้องกันการชัก (Seizure precautions)",
+                    "ดูแลให้ได้รับยา Labetalol ทางหลอดเลือดดำอย่างรวดเร็วเพื่อลดความดันโลหิตให้กลับมาปกติ",
+                    "ประเมินการหดรัดตัวของมดลูกและเตรียมให้ยา Oxytocin เร่งคลอดทางช่องคลอด"
+                ],
+                ans: 2,
+                correct_exp: "ผู้ป่วยรายนี้มีภาวะ Severe preeclampsia ที่เข้าสู่ระยะอันตราย (มี Impending eclampsia signs: ปวดหัว ตาพร่า จุกแน่น) และมีภาวะ HELLP syndrome (เกล็ดเลือดต่ำ < 1 แสน, เอนไซม์ตับสูง) ซึ่งเสี่ยงต่อการชัก (Eclampsia) อย่างมาก การพยาบาล \"อันดับแรก\" เพื่อป้องกันอันตรายคือ การจัดสิ่งแวดล้อมเพื่อลดการกระตุ้นประสาท (แสงจ้า เสียงดัง ทำให้ชักได้) และเตรียม Bedside emergency equipment ให้พร้อม ก่อนที่จะให้ยา MgSO4 ในลำดับถัดไป",
+                wrong_exp: "• ข้อ 1: การยุติการตั้งครรภ์เป็นการรักษาก็ต่อเมื่อ ควบคุมอาการชักและลดความดันได้ระดับหนึ่งแล้ว (Stabilize first)<br>• ข้อ 3: การให้ยาลดความดัน ไม่ควรลดเร็วและฮวบฮาบจนเกินไป เพราะจะทำให้เลือดไปเลี้ยงรกน้อยลง (Fetal distress) และยังไม่ใช่ First priority เท่ากับการระวังการชัก<br>• ข้อ 4: การให้ Oxytocin เร่งคลอดไม่เหมาะสมในจังหวะที่มารดายังไม่ Stabilize",
+                trick: "PIH ที่ปวดหัว/ตาพร่า/จุกลิ้นปี่ = กำลังจะชัก! (Impending) -> First action = จัดห้องมืด เงียบ ยกไม้กั้นเตียง เตรียมไม้กดลิ้น/ออกซิเจนให้พร้อม -> Second action = ให้ MgSO4 กันชัก",
+                flip_trick: "ถ้าโจทย์ระบุว่า \"ผู้ป่วยเกิดอาการชักเกร็งกระตุกขึ้นต่อหน้าพยาบาล\" Action แรกสุดคือ \"ตะแคงหน้า ป้องกันการสำลัก และเปิดทางเดินหายใจ (Clear airway)\" ไม่ใช่การวิ่งไปเอายา"
+            },
+            {
+                id: 16,
+                q: "หญิงตั้งครรภ์อายุครรภ์ 37 สัปดาห์ ได้รับการวินิจฉัยว่ามีภาวะน้ำคร่ำมาก (Polyhydramnios) ขณะนอนรอคลอดในระยะ Latent phase ผู้คลอดแจ้งว่า \"มีน้ำใสๆ ไหลพุ่งออกมาจากช่องคลอดจำนวนมาก\" (Spontaneous rupture of membranes) การพยาบาลที่ สำคัญที่สุดเป็นอันดับแรก ที่พยาบาลต้องปฏิบัติคือข้อใด",
+                choices: [
+                    "ทำความสะอาดบริเวณอวัยวะสืบพันธุ์ภายนอกและเปลี่ยนแผ่นรองซับให้มารดา",
+                    "ตรวจสอบลักษณะ สี และกลิ่นของน้ำคร่ำ เพื่อประเมินการติดเชื้อ",
+                    "ฟังและประเมินอัตราการเต้นของหัวใจทารก (Fetal Heart Rate: FHR) ทันที",
+                    "ดูแลให้มารดาลุกนั่งหรือเดินไปเข้าห้องน้ำเพื่อให้ศีรษะทารกเคลื่อนต่ำลงมาปิดปากมดลูก"
+                ],
+                ans: 3,
+                correct_exp: "ในสตรีที่มีภาวะน้ำคร่ำมาก (Polyhydramnios) ทารกมักลอยตัวอยู่สูง (Unengaged) เมื่อถุงน้ำคร่ำแตกอย่างฉับพลัน แรงดันน้ำที่พุ่งออกมาจะพัดพาสายสะดือให้ย้อยลงมาต่ำกว่าส่วนนำ (Umbilical cord prolapse) ได้ง่ายมาก ซึ่งจะทำให้สายสะดือถูกกดทับ ทารกขาดออกซิเจนรุนแรง ดังนั้น ทันทีที่น้ำเดินในภาวะเสี่ยงนี้ First action ต้อง \"ฟัง FHR ทันที\" เพื่อประเมิน Fetal distress (หาก FHR Drop ให้สงสัย Cord prolapse และรีบตรวจภายในยืนยัน)",
+                wrong_exp: "• ข้อ 1 และ 2: เป็นสิ่งที่ต้องทำ แต่มีความสำคัญรองลงมาจากการประเมินชีวิตทารก (FHR)<br>• ข้อ 4: ห้ามลุกเดินเด็ดขาดเมื่อน้ำเดินในขณะที่ส่วนนำยังไม่ลงต่ำ (เสี่ยงสายสะดือย้อย)",
+                trick: "ถุงน้ำแตก (Rupture of membranes) + ทารกอยู่สูง/น้ำคร่ำมาก -> นึกถึง \"สายสะดือย้อย\" (Cord prolapse) เสมอ -> พยาบาลต้องคว้า Stethoscope ฟัง FHR ทันที!",
+                flip_trick: "หากโจทย์เปลี่ยนสถานการณ์เป็น \"หลังจากถุงน้ำคร่ำแตก พยาบาลฟัง FHR พบว่าหัวใจทารกเต้นช้าลงต่ำกว่า 100 ครั้ง/นาที (Severe Bradycardia/Variable deceleration) หรือทำการตรวจภายใน (PV) แล้ว คลำพบสายสะดือเต้นตุบๆ ย้อยลงมาในช่องคลอด (Umbilical cord prolapse)\" การพยาบาลที่ สำคัญที่สุดอันดับแรก เพื่อช่วยชีวิตทารก \"สอดมือเข้าไปในช่องคลอดเพื่อดันส่วนนำ (ศีรษะทารก) ขึ้นไปให้พ้นปากมดลูก เพื่อไม่ให้กดทับสายสะดือ พร้อมกับจัดให้มารดานอนท่าคุกเข่าโก้งโค้ง (Knee-chest position) หรือท่าศีรษะต่ำสะโพกสูง (Trendelenburg)\" (หมายเหตุสำคัญ: พยาบาลห้ามดึงมือออกเด็ดขาดจนกว่าจะถึงเตียงผ่าตัดและแพทย์นำทารกออกมาสำเร็จ และ \"ห้าม\" พยายามดันสายสะดือกลับเข้าไปในมดลูกเด็ดขาด เพราะจะทำให้เส้นเลือดสายสะดือหดเกร็ง ทารกจะขาดออกซิเจนทันที)"
+            },
+            {
+                id: 17,
+                q: "หญิงตั้งครรภ์ครรภ์ที่ 2 เป็นโรคลิ้นหัวใจตีบ (Rheumatic heart disease) ประเมินสภาพความทนทานของหัวใจอยู่ในกลุ่ม Functional Class II ขณะนี้ผู้ป่วยอยู่ใน ระยะที่ 2 ของการคลอด ปากมดลูกเปิดหมด 10 เซนติเมตร Station +1 ทารกท่าปกติ การพยาบาลที่ เหมาะสมที่สุด เพื่อป้องกันภาวะหัวใจล้มเหลว (Heart failure) ในระยะนี้คือข้อใด",
+                choices: [
+                    "กระตุ้นให้ผู้คลอดเบ่งยาวๆ (Valsalva maneuver) เพื่อให้ทารกคลอดออกมาโดยเร็วที่สุด",
+                    "จัดท่านอนหงายราบ (Supine position) เพื่อให้เลือดไหลเวียนกลับสู่หัวใจได้เต็มที่",
+                    "ดูแลให้สารน้ำทางหลอดเลือดดำ (IV fluid) อย่างรวดเร็วแบบ Bolus เพื่อเพิ่มปริมาตรเลือด",
+                    "จัดท่านอนศีรษะสูง ควบคุมไม่ให้มารดาเบ่งแรง และประสานแพทย์เพื่อเตรียมช่วยคลอดด้วยสูติศาสตร์หัตถการ (Forceps/Vacuum)"
+                ],
+                ans: 4,
+                correct_exp: "สตรีที่มีโรคหัวใจ การเบ่งคลอดแบบดมลมกลั้นหายใจ (Valsalva maneuver) จะเพิ่มแรงดันในช่องอกอย่างรุนแรง เลือดกลับสู่หัวใจลดลงชั่วขณะ และเมื่อหยุดเบ่ง เลือดจะเทกลับเข้าหัวใจอย่างรวดเร็ว (Venous return surge) ทำให้หัวใจทำงานหนักจนเกิด Heart failure ได้ ดังนั้น หลักการพยาบาลระยะคลอดคือ ห้ามเบ่งแรง ให้เบ่งลมออกปาก (Open-glottis) และช่วยตัดระยะที่ 2 ของการคลอดให้สั้นที่สุด โดยการใช้หัตถการช่วยคลอด (คีมหรือเครื่องดูดสูญญากาศ)",
+                wrong_exp: "• ข้อ 1: ข้อห้ามเด็ดขาด (Absolute contraindication) สำหรับคนเป็นโรคหัวใจคือการเบ่งแบบ Valsalva<br>• ข้อ 2: นอนหงายราบจะทำให้มดลูกทับเส้นเลือดดำใหญ่ (IVC) เลือดไหลกลับหัวใจไม่ดี ควรให้นอนตะแคงซ้ายหรือศีรษะสูง<br>• ข้อ 3: การให้ IV เร็วๆ (Bolus/Fluid overload) จะทำให้เกิดภาวะน้ำท่วมปอด (Pulmonary edema) ในคนไข้โรคหัวใจ",
+                trick: "แม่เป็นโรคหัวใจ -> ระยะที่ 1: ลดปวด (Epidural/Pethidine) ให้นอนตะแคงซ้าย/หัวสูง -> ระยะที่ 2: ห้ามเบ่งแรง! ให้หมอใช้คีม/เครื่องดูด (F/E, V/E) ดึงเด็กออกมาแทน",
+                flip_trick: "ถ้าโจทย์ถามถึงระยะที่ 3 และ 4 หลังคลอด ข้อห้ามคือ \"ห้ามใช้ยา Ergotrate/Methergin\" ในการหดรัดตัวมดลูก เพราะยาตัวนี้ทำให้ความดันเลือดสูงปรี๊ดและหัวใจวายได้ ให้ใช้ Oxytocin หยดช้าๆ แทน"
+            },
+            {
+                id: 18,
+                q: "ทารกแรกเกิดอายุ 1 ชั่วโมง คลอดจากมารดาที่เป็นเบาหวานขณะตั้งครรภ์ (Gestational Diabetes Mellitus: GDM) ทารกมีน้ำหนักตัวแรกเกิด 4,100 กรัม พยาบาลประเมินพบว่า ทารกมีอาการสั่น (Tremor) ปลายมือปลายเท้าเขียว และหายใจเร็ว 65 ครั้ง/นาที พยาบาลเจาะเลือดตรวจระดับน้ำตาลในเลือด (Dextrostix: DTX) ได้ 30 mg/dL การพยาบาลที่ สำคัญที่สุดอันดับแรก คือข้อใด",
+                choices: [
+                    "กระตุ้นให้มารดาให้นมบุตร (Breastfeeding) ทันที และเจาะ DTX ซ้ำใน 1 ชั่วโมง",
+                    "ห่อตัวทารกให้อบอุ่นใต้ Radiant warmer และเจาะเลือดส่งตรวจ Serum glucose ยืนยันผล",
+                    "รายงานกุมารแพทย์ทันทีเพื่อพิจารณาให้ 10% Dextrose in water ทางหลอดเลือดดำ (IV)",
+                    "ป้อนน้ำตาลกลูโคส 10% (Glucose water) ทางปากให้ทารก 1 ออนซ์ ทันที"
+                ],
+                ans: 3,
+                correct_exp: "ทารกแรกเกิดมีภาวะน้ำตาลในเลือดต่ำ (Hypoglycemia) โดยมีระดับน้ำตาล < 40 mg/dL และที่สำคัญคือ \"มีอาการแสดงทางคลินิก (Symptomatic hypoglycemia)\" เช่น สั่น หายใจเร็ว ตามแนวทางการดูแลทารกแรกเกิด หากน้ำตาลต่ำร่วมกับมีอาการ ถือเป็นภาวะฉุกเฉิน ต้องรายงานแพทย์เพื่อพิจารณาให้สารน้ำที่มีน้ำตาล (10% Dextrose) ทางหลอดเลือดดำ (IV Bolus) เพื่อเพิ่มระดับน้ำตาลไปเลี้ยงสมองอย่างรวดเร็ว ป้องกันสมองพิการถาวร",
+                wrong_exp: "• ข้อ 1: การให้กินนมทางปาก จะใช้ในกรณีที่ DTX ต่ำ (ประมาณ 35-40) แต่ \"ทารกไม่มีอาการ (Asymptomatic)\" และยังดูดกลืนได้ดี แต่เคสนี้มีอาการหายใจเร็วและสั่น อาจสำลักได้<br>• ข้อ 2: การเจาะเลือดส่งแล็บยืนยันทำได้ แต่ไม่ควรรอผลแล็บ ต้องรีบแก้ไขระดับน้ำตาลทันที<br>• ข้อ 4: การป้อนน้ำเชื่อม/น้ำตาลทางปากในเด็กที่หายใจเร็วและมีอาการสั่น เสี่ยงต่อการสำลักลงปอดอย่างรุนแรง",
+                trick: "ลูกแม่เป็น GDM -> ตัวใหญ่ (LGA) -> น้ำตาลมักจะตก (Hypoglycemia) หลังคลอด<br>ถ้าน้ำตาล < 40 + เด็กปกติดี ดูดเก่ง = ให้กินนมแม่ (Early feeding)<br>ถ้าน้ำตาล < 40 + เด็กซึม สั่น หายใจหอบ = ห้ามป้อนนม เสี่ยงสำลัก -> รายงานหมอให้ IV Dextrose ทันที!",
+                flip_trick: "* ถ้าทารกไม่มีอาการ (Asymptomatic): หากโจทย์เปลี่ยนเป็นเจาะ DTX ได้ 35 mg/dL (< 40 mg/dL) แต่ระบุชัดเจนว่าทารก \"ร้องเสียงดัง ตัวแดงดี ดูดกลืนได้ปกติ (ไม่มีอาการสั่น ซึม หรือหายใจหอบ)\" การพยาบาลอันดับแรกจะเปลี่ยนเป็น \"กระตุ้นให้ทารกดูดนมมารดาทันที (Early feeding)\" ครับ ยังไม่ต้องรายงานแพทย์เพื่อเปิดเส้นให้ IV Dextrose จากนั้นจึงเจาะ DTX ซ้ำหลังกินนมไปแล้วประมาณ 30-60 นาที"
+            },
+            {
+                id: 19,
+                q: "หญิงตั้งครรภ์ครรภ์แรก อายุครรภ์ 12 สัปดาห์ มาฝากครรภ์ ผลตรวจคัดกรองโรคธาลัสซีเมีย (Thalassemia) เบื้องต้นของมารดาพบว่า MCV 70 fl, DCIP positive (เป็นพาหะหรืออาจเป็นโรค) จึงได้เรียกสามีมาตรวจเลือด พบว่าผลตรวจของสามีคือ MCV 85 fl, DCIP negative (ผลปกติ) พยาบาลควรให้คำปรึกษาแก่คู่สามีภรรยาคู่นี้อย่างไรจึงจะถูกต้องที่สุด",
+                choices: [
+                    "แจ้งว่าทารกในครรภ์มีความเสี่ยงสูงที่จะเป็นโรคธาลัสซีเมียชนิดรุนแรง ต้องพิจารณาเจาะน้ำคร่ำ (Amniocentesis) เพื่อยืนยัน",
+                    "อธิบายว่าสามีมีผลเลือดปกติ ทารกในครรภ์จึงไม่มีโอกาสเป็นโรคธาลัสซีเมียชนิดรุนแรงอย่างแน่นอน ไม่จำเป็นต้องตรวจยืนยันสายพันธุ์ (Hb typing) เพิ่มเติม",
+                    "แนะนำให้มารดารับประทานยาเม็ดเสริมธาตุเหล็ก (Ferrous sulfate) เพิ่มเป็น 2 เท่าเพื่อป้องกันไม่ให้ทารกเป็นพาหะ",
+                    "แนะนำให้สามีเจาะเลือดตรวจยืนยันด้วย Hb typing ก่อนสรุปความเสี่ยง เนื่องจากอาจมีแฝงของยืนชนิดอื่น"
+                ],
+                ans: 2,
+                correct_exp: "หลักการประเมินคู่เสี่ยงธาลัสซีเมีย (Couple at risk) คือ หากฝ่ายใดฝ่ายหนึ่งมีผลการตรวจคัดกรองเบื้องต้น \"ปกติอย่างสมบูรณ์\" (MCV>80 fl และ DCIP เป็นผลลบ) ถือว่าคู่นี้ ไม่ใช่คู่เสี่ยง ที่ลูกจะเป็นโรคธาลัสซีเมียชนิดรุนแรง (Major thalassemia) อย่างมากทารกก็จะเป็นเพียง \"พาหะ\" เหมือนมารดา ซึ่งไม่มีผลต่อสุขภาพ จึงยุติการตรวจคัดกรองได้เลย ให้ความมั่นใจและฝากครรภ์ตามปกติ",
+                wrong_exp: "• ข้อ 1 และ 4: ไม่จำเป็นต้องตรวจลึกซึ้งถึง Hb typing หรือเจาะน้ำคร่ำ เพราะพ่อปกติดี<br>• ข้อ 3: การเป็นพาหะธาลัสซีเมียเกิดจากพันธุกรรม การกินธาตุเหล็กเพิ่มไม่ได้เปลี่ยนยืนของลูก และหากแม่เป็นธาลัสซีเมียที่มีธาตุเหล็กเกินอยู่แล้ว การให้ธาตุเหล็กพร่ำเพรื่ออาจเป็นอันตราย (Iron overload)",
+                trick: "การคัดกรอง Thalassemia ท่องว่า \"รอด 1 คน = รอดทั้งบ้าน\" ถ้าพ่อหรือแม่ คนใดคนหนึ่งผล Lab ปกติสนิท (MCV>80, DCIP-neg) = ลูกรอดล้านเปอร์เซ็นต์ (ไม่เป็นโรครุนแรงแน่นอน) ปิดจ๊อบได้เลย!",
+                flip_trick: "ถ้าผลตรวจผิดปกติทั้งคู่ (Couple at risk): หากโจทย์เปลี่ยนเป็น สามีตรวจพบ MCV 72 fl (ต่ำกว่า 80) หรือ DCIP เป็นบวกด้วย แปลว่ามีความเสี่ยงทั้งคู่ การพยาบาลในขั้นต่อไปห้ามส่งเจาะน้ำคร่ำทันที แต่ต้องแนะนำให้ \"เจาะเลือดของทั้งคู่ส่งตรวจยืนยันชนิดของฮีโมโกลบิน (Hb typing)\" เพื่อดูว่าสายพันธุ์ของพ่อและแม่เข้าคู่กันแล้วจะทำให้ลูกเป็นโรคธาลัสซีเมียชนิดรุนแรงหรือไม่ครับ"
+            },
+            {
+                id: 20,
+                q: "หญิงตั้งครรภ์ครรภ์ที่ 3 อายุครรภ์ 36 สัปดาห์ มาโรงพยาบาลกลางดึกด้วยประวัติ \"มีเลือดสดไหลออกทางช่องคลอดปริมาณมากชุ่มผ้าอนามัย 2 แผ่น แต่ไม่มีอาการเจ็บครรภ์ ท้องไม่แข็ง\" (Painless vaginal bleeding) สัญญาณชีพมารดา BP 110/70 mmHg, HR 90 ครั้ง/นาที, FHR 140 ครั้ง/นาที จากข้อมูลเบื้องต้น ข้อใดคือ ข้อห้ามโดยเด็ดขาด (Absolute contraindication) ในการให้การพยาบาลผู้ป่วยรายนี้",
+                choices: [
+                    "การตรวจคลื่นเสียงความถี่สูง (Ultrasound) ทางหน้าท้อง",
+                    "การเจาะเลือดเพื่อเตรียมความพร้อมสำหรับให้เลือด (Type and Cross match)",
+                    "การตรวจภายในทางช่องคลอด (Vaginal examination) หรือการสวนอุจจาระ",
+                    "การตรวจติดตามอัตราการเต้นของหัวใจทารกด้วยเครื่อง EFM อย่างต่อเนื่อง"
+                ],
+                ans: 3,
+                correct_exp: "อาการ \"มีเลือดออกทางช่องคลอดในไตรมาสที่ 3 โดยไม่มีอาการเจ็บครรภ์ (Painless vaginal bleeding)\" เป็นอาการเฉพาะเจาะจงของ ภาวะรกเกาะต่ำ (Placenta previa) ข้อห้ามที่สำคัญที่สุดในชีวิตการเป็นพยาบาลสูติกรรมคือ ห้าม PV (Vaginal examination) เด็ดขาด จนกว่าแพทย์จะทำอัลตราซาวด์ยืนยันตำแหน่งรกแล้วว่าไม่ได้เกาะขวางปากมดลูก เพราะการเอานิ้วสอดเข้าไปอาจไปทะลวงโดนเนื้อรก ทำให้เลือดออกกระฉูด (Massive hemorrhage) จนมารดาและทารกเสียชีวิตในไม่กี่นาที",
+                wrong_exp: "• ข้อ 1, 2 และ 4: เป็นสิ่งที่ \"ต้องรีบทำ\" คือ อัลตราซาวด์ดูตำแหน่งรก, เจาะเลือดจองเลือดเตรียมผ่าตัด, และ Monitor Fetal heart rate",
+                trick: "Placenta Previa (รกเกาะต่ำ) = เลือดแดงสด + ไม่ปวดท้อง (Painless) + มดลูกคลำง่ายไม่แข็งตัว -> ห้าม PV!",
+                flip_trick: "Abruptio Placenta (รกลอกตัวก่อนกำหนด) = เลือดสีคล้ำ/ดำ + ปวดท้องรุนแรงมาก (Painful) + มดลูกแข็งโป๊กกดเจ็บ (Board-like rigidity) -> รีบผ่าคลอดด่วน! ทริคหากข้อสอบพลิกแพลง: ถ้าโจทย์ให้ประวัติว่าหญิงตั้งครรภ์รายนี้มีประวัติ \"ความดันโลหิตสูง (PIH) หรือใช้สารเสพติดโคเคน” และมาด้วยอาการปวดท้องรุนแรง ท้องแข็งตลอดเวลา เลือดออกสีคล้ำ ให้คุณนึกถึงภาวะ \"Abruptio placenta\" เป็นคำตอบทันที"
+            },
+            {
+                id: 21,
+                q: "หญิงตั้งครรภ์ครรภ์ที่ 2 อายุครรภ์ 39 สัปดาห์ ติดเชื้อ HIV ได้รับยาต้านไวรัส (ARV) สม่ำเสมอ มาห้องคลอดด้วยอาการเจ็บครรภ์คลอด ปากมดลูกเปิด 4 เซนติเมตร ถุงน้ำคร่ำยังไม่แตก ผลทางห้องปฏิบัติการล่าสุด: CD4 count 250 cells/mm³, Viral load 1,500 copies/mL การพยาบาลในระยะคลอดที่เหมาะสมที่สุด เพื่อป้องกันการถ่ายทอดเชื้อจากแม่สู่ลูก (MTCT) คือข้อใด",
+                choices: [
+                    "ทำการเจาะถุงน้ำคร่ำ (Artificial rupture of membranes) เพื่อเร่งให้การคลอดสิ้นสุดโดยเร็วที่สุด",
+                    "ติดตามอัตราการเต้นของหัวใจทารกด้วยการติดขั้วไฟฟ้าที่หนังศีรษะทารก (Fetal scalp electrode) เพื่อประเมินอย่างแม่นยำ",
+                    "หลีกเลี่ยงการตัดฝีเย็บ (Episiotomy) หากไม่จำเป็น และดูแลให้ได้รับยา Zidovudine (AZT) ทางหลอดเลือดดำตามแผนการรักษา",
+                    "เตรียมมารดาสำหรับการผ่าตัดคลอด (Cesarean section) ทันที เนื่องจากปริมาณไวรัส (Viral load) มากกว่า 1,000 copies/mL"
+                ],
+                ans: 4,
+                correct_exp: "ตามแนวทางการดูแลหญิงตั้งครรภ์ที่ติดเชื้อ HIV หากผล Viral load ใกล้คลอด > 1,000 copies/mL (หรือไม่ได้กินยาต้านไวรัสเลย) ข้อบ่งชี้คือต้องผ่าตัดคลอด (Elective C/S) ก่อนเจ็บครรภ์หรือก่อนถุงน้ำคร่ำแตก เพื่อลดความเสี่ยงที่ทารกจะสัมผัสเลือดและสารคัดหลั่งในช่องคลอด เคสนี้ Viral load 1,500 ถือว่ามีความเสี่ยงสูง จึงควรรายงานแพทย์เพื่อเตรียม C/S ทันที",
+                wrong_exp: "• ข้อ 1 และ 2: การเจาะถุงน้ำคร่ำและการใช้ Fetal scalp electrode เป็น ข้อห้ามเด็ดขาด (Absolute contraindication) ในมารดาติดเชื้อ HIV เพราะเป็นการสร้างบาดแผลให้ทารกและเพิ่มโอกาสรับเชื้อโดยตรง<br>• ข้อ 3: การหลีกเลี่ยงการตัดฝีเย็บและการให้ AZT IV เป็นสิ่งที่ถูกต้อง \"หากอนุญาตให้คลอดทางช่องคลอด\" (ในกรณี Viral load < 50 copies/mL) แต่เคสนี้ Viral load สูงเกินเกณฑ์จึงต้องผ่าคลอดเป็นหลัก",
+                trick: "แม่ HIV -> ดู Viral Load (VL) ใกล้คลอด -> ถ้า VL<50 = คลอดเองได้ (ห้ามเจาะน้ำคร่ำ ห้าม Fetal scalp ห้าม Forceps/Vacuum ถุงน้ำแตกเกิน 4 ชม. อันตราย) -> ถ้า VL > 1,000 หรือไม่เคยกินยาต้าน = ผ่าคลอด (C/S) สถานเดียว!",
+                flip_trick: "ถ้าโจทย์ถามถึงการดูแลทารกหลังคลอดจากมารดา HIV สิ่งที่ห้ามทำเด็ดขาดคือ \"ห้ามให้ทารกดูดนมมารดาเด็ดขาด (No Breastfeeding)\" ให้งดนมแม่และใช้นมผสม 100% เท่านั้น"
+            },
+            {
+                id: 22,
+                q: "หญิงตั้งครรภ์แรก อายุครรภ์ 38 สัปดาห์ มาห้องคลอดด้วยอาการเจ็บครรภ์ ถุงน้ำคร่ำเพิ่งแตก (Rupture of membranes) ได้ 30 นาที พยาบาลตรวจภายในพบปากมดลูกเปิด 3 เซนติเมตร และสังเกตเห็น ตุ่มน้ำใสและแผลตื้นๆ บริเวณแคมใหญ่ (Vulva) มีอาการปวดแสบปวดร้อน มารดาให้ประวัติว่าเคยเป็นโรคเริมที่อวัยวะเพศ (Genital Herpes Simplex Virus) และเพิ่งมีอาการกำเริบเมื่อ 2 วันก่อน การพยาบาลที่ สำคัญที่สุดอันดับแรก คือข้อใด",
+                choices: [
+                    "เช็ดทำความสะอาดแผลด้วยน้ำเกลือ (NSS) และปล่อยให้คลอดทางช่องคลอดตามปกติ",
+                    "ดูแลให้ได้รับยาปฏิชีวนะ Penicillin G ทางหลอดเลือดดำทันทีเพื่อป้องกันการติดเชื้อในทารก",
+                    "งดการตรวจภายในซ้ำ และรายงานแพทย์ทันทีเพื่อเตรียมผ่าตัดคลอด (Cesarean section)",
+                    "ทายาต้านไวรัส Acyclovir cream บริเวณแผลและเตรียมอุปกรณ์ช่วยคลอดด้วยคีม (Forceps)"
+                ],
+                ans: 3,
+                correct_exp: "การมีรอยโรคเริ่มกำเริบแบบเฉียบพลัน (Active Genital Herpes) บริเวณช่องคลอดหรืออวัยวะสืบพันธุ์ภายนอกในขณะเจ็บครรภ์คลอด เป็น ข้อบ่งชี้สัมบูรณ์ในการผ่าตัดคลอด (Absolute indication for C/S) เพื่อป้องกันไม่ให้ทารกติดเชื้อไวรัสเริมขณะผ่านช่องคลอด ซึ่งอาจทำให้เกิด Neonatal herpes (ติดเชื้อที่ตา ผิวหนัง สมองอักเสบ และเสียชีวิตได้) พยาบาลต้องงดการตรวจภายในเพื่อลดการแพร่กระจายเชื้อและรายงานแพทย์ด่วน",
+                wrong_exp: "• ข้อ 1 และ 4: ห้ามคลอดทางช่องคลอดเด็ดขาดหากมีรอยโรค Active lesions<br>• ข้อ 2: Penicillin G เป็นยาสำหรับรักษา \"ซิฟิลิส (Syphilis)\" ไม่ใช่เริ่ม (Herpes ใช้ Acyclovir)",
+                trick: "เป็นเริ่มตอนท้อง -> ไม่มีแผล = คลอดเองได้ | มีตุ่มน้ำ/แผลกำเริบ (Active lesion) ตอนเจ็บท้อง = ผ่าคลอด (C/S) เท่านั้น ห้ามเด็กผ่านรูมดลูกเด็ดขาด!",
+                flip_trick: "หากโจทย์บอกว่ามารดามีประวัติเป็นเริมที่อวัยวะเพศ แต่ \"ขณะเจ็บครรภ์คลอดตรวจไม่พบตุ่มน้ำใส แผล หรืออาการปวดแสบปวดร้อนใดๆ\" (ไม่มี Active lesion) คำตอบการพยาบาลจะเปลี่ยนเป็น \"สามารถให้มารดาคลอดปกติทางช่องคลอดได้ (Vaginal delivery is safe)\" ครับ ไม่จำเป็นต้องผ่าคลอด แต่ต้องสังเกตอาการทารกหลังคลอดอย่างใกล้ชิด"
+            },
+            {
+                id: 23,
+                q: "หญิงครรภ์แรก อยู่ในระยะ Active phase ของการคลอด ปากมดลูกเปิด 6 เซนติเมตร ก่อนหน้านี้มดลูกหดรัดตัวดี แต่ในชั่วโมงที่ผ่านมา พยาบาลประเมินพบว่า มดลูกหดรัดตัวห่างขึ้นเป็นทุก 8-10 นาที นานเพียง 20 วินาที และความรุนแรงระดับน้อย (Mild contraction) สัญญาณชีพมารดาปกติ FHR 140 bpm ถุงน้ำคร่ำยังไม่แตก จากภาวะ Hypotonic uterine dysfunction นี้ การพยาบาลที่ เหมาะสมที่สุดอันดับแรก คือข้อใด",
+                choices: [
+                    "ดูแลให้ยา Oxytocin ทางหลอดเลือดดำตามแผนการรักษาเพื่อกระตุ้นการหดรัดตัว",
+                    "เตรียมอุปกรณ์สำหรับเจาะถุงน้ำคร่ำ (Amniotomy) เพื่อเร่งคลอด",
+                    "ประเมินการกระเพาะปัสสาวะเต็ม (Full bladder) และกระตุ้นให้ผู้คลอดลุกเดิน (Ambulation)",
+                    "อธิบายให้ผู้คลอดทราบถึงความจำเป็นในการผ่าตัดคลอดเนื่องจากการคลอดหยุดชะงัก"
+                ],
+                ans: 3,
+                correct_exp: "ภาวะมดลูกหดรัดตัวน้อยกว่าปกติ (Hypotonic uterine dysfunction) ในระยะ Active phase มักเกิดจากปัจจัยขัดขวางพื้นฐาน เช่น กระเพาะปัสสาวะเต็ม (ทำให้มดลูกหดตัวไม่ดีและส่วนนำไม่ลง) หรือมารดาเหนื่อยล้า พยาบาลควรเริ่มจากการพยาบาลพื้นฐาน (Non-invasive) ก่อนเสมอ คือ ให้ถ่ายปัสสาวะ และให้ลุกเดินเปลี่ยนอิริยาบถ (เพราะถุงน้ำคร่ำยังไม่แตก การเดินจะให้แรงโน้มถ่วงช่วยให้ศีรษะทารกมากดปากมดลูก กระตุ้นให้มดลูกบีบตัวดีขึ้น)",
+                wrong_exp: "• ข้อ 1 และ 2: การให้ Oxytocin หรือเจาะน้ำคร่ำ (Invasive/Medical intervention) จะพิจารณาทำก็ต่อเมื่อแก้ไขสาเหตุพื้นฐาน (ปัสสาวะเต็ม/จัดท่า) แล้วไม่ได้ผล ไม่ใช่สิ่งที่พยาบาลจะพุ่งไปทำเป็นอันดับแรก<br>• ข้อ 4: ยังไม่ถึงขั้นต้องผ่าตัดคลอด สามารถกระตุ้นทางช่องคลอดได้",
+                trick: "ท้องแข็งน้อย (Hypotonic) -> เบสิคแคร์ต้องมาก่อน: กระเพาะปัสสาวะเต็มไหม? ลุกเดินได้ไหม? นอนตะแคงไหม? -> ถ้าไม่ดีขึ้น ค่อยรายงานหมอเจาะน้ำคร่ำ (AROM) หรือดริป Oxytocin",
+                flip_trick: "ถ้าโจทย์บอกว่ามดลูกบีบตัวแรงมากและถี่เกินไป (Hypertonic uterine dysfunction: > 5 ครั้งใน 10 นาที) การพยาบาลอันดับแรกจะเปลี่ยนเป็น \"หยุดยา Oxytocin ทันที ให้นอนตะแคงซ้าย และให้ออกซิเจน\" เพื่อป้องกันมดลูกแตกและทารกขาดออกซิเจน"
+            },
+            {
+                id: 24,
+                q: "หญิงตั้งครรภ์ครรภ์แรก ในระยะที่ 1 ของการคลอด ปากมดลูกเปิด 7 เซนติเมตร มารดาร้องครวญครางและบ่นว่า \"ปวดร้าวที่บั้นเอวและกระเบนเหน็บอย่างรุนแรงมาก (Severe back labor)\" ตรวจภายในพบส่วนนำเป็นศีรษะ รอยต่อแสกกลาง (Sagittal suture) อยู่ในแนวหน้าหลัง (AP diameter) และคลำพบกระหม่อมหน้า (Anterior fontanel) ซึ่งมีรูปร่างคล้ายสี่เหลี่ยมข้าวหลามตัดอยู่ชิดกับกระดูกหัวหน่าว (Symphysis pubis) ของมารดา ทารกรายนี้อยู่ในท่าใด และการพยาบาลใดเหมาะสมที่สุด",
+                choices: [
+                    "ท่า Occiput Anterior (OA); ลูบหน้าท้องเบาๆ (Effleurage) และให้กำลังใจ",
+                    "ท่า Occiput Posterior (OP); ใช้มือกดนวดบริเวณกระเบนเหน็บ (Sacral counterpressure) และให้มารดาอยู่ในท่าคุกเข่าโก้งโค้ง (Knee-chest/Hands-and-knees)",
+                    "ท่า Face presentation; เตรียมความพร้อมสำหรับการทำคลอดด้วยคีม (Forceps extraction)",
+                    "ท่า Breech presentation; ประเมินอัตราการเต้นของหัวใจทารกบริเวณเหนือสะดือมารดา"
+                ],
+                ans: 2,
+                correct_exp: "การคลำพบกระหม่อมหน้า (Anterior fontanel: รูปสี่เหลี่ยมข้าวหลามตัด) อยู่ด้านหน้า (ชิดหัวหน่าว) หมายความว่าท้ายทอย (Occiput) ของทารกต้องอยู่ด้านหลัง (ชิดกระเบนเหน็บ) ท่านี้คือ Occiput Posterior (OP) ซึ่งส่วนแข็งของท้ายทอยทารกจะไปกดทับกระดูกสันหลังและเส้นประสาทที่กระเบนเหน็บของมารดา ทำให้เกิดอาการ ปวดหลังอย่างรุนแรง (Severe back labor) การพยาบาลที่ดีที่สุดคือ การกดต้านที่กระเบนเหน็บ (Counterpressure) เพื่อลดปวด และจัดท่าคุกเข่าโก้งโค้ง (Hands-and-knees) เพื่อให้แรงโน้มถ่วงดึงตัวทารกออกจากกระดูกสันหลังแม่และช่วยให้ทารกหมุนตัวกลับเป็นท่า OA ได้ง่ายขึ้น",
+                wrong_exp: "• ข้อ 1: ถ้าเป็นท่า OA จะต้องคลำเจอกระหม่อมหลัง (Posterior fontanel: รูปสามเหลี่ยม) อยู่ด้านหน้า<br>• ข้อ 3 และ 4: ขัดแย้งกับผลตรวจภายในที่พบ Sagittal suture",
+                trick: "คลำเจอ 3 เหลี่ยมอยู่หน้า = ท่า OA (ท่าคลอดง่าย ปกติ)<br>คลำเจอ 4 เหลี่ยมอยู่หน้า = ท่า OP (ท่าคลอดติด/ปวดหลังรุนแรง) -> พยาบาลต้องนวดหลังกดแรงๆ + จัดท่าโก้งโค้งคลาน 4 ขา!",
+                flip_trick: "ทารกท่าหน้า หากโจทย์บอกว่าตรวจภายใน \"คลำพบจมูก ปาก และคางทารก\" (Face presentation) จุดสำคัญที่ต้องวิเคราะห์คือตำแหน่งของคาง (Mentum) * ถ้าคางอยู่ด้านหลัง (Mentum Posterior - MP): ทารกจะไม่สามารถเงยหน้าผ่านกระดูกหัวหน่าวได้ ข้อห้ามคือห้ามให้คลอดเองเด็ดขาด ต้องรายงานแพทย์เตรียมผ่าตัดคลอด (C/S) ทันที * ถ้าคางอยู่ด้านหน้า (Mentum Anterior - MA): สามารถให้คลอดทางช่องคลอดได้"
+            },
+            {
+                id: 25,
+                q: "หญิงตั้งครรภ์ 34 สัปดาห์ มาโรงพยาบาลด้วยประวัติมีน้ำใสๆ ไหลออกจากช่องคลอดตั้งแต่ 18 ชั่วโมงที่แล้ว (Prolonged PROM) ตรวจไม่พบการหดรัดตัวของมดลูก ขณะนี้มารดามีอาการหนาวสั่น อุณหภูมิร่างกาย (T) 38.5°C, อัตราการเต้นของหัวใจ 112 ครั้ง/นาที อัตราการเต้นของหัวใจทารก (FHR) 170 ครั้ง/นาที และ น้ำคร่ำที่ซึมออกมามีกลิ่นเหม็น ผลเจาะเลือดมารดาพบ WBC 18,000 cell/mm³ การพยาบาลที่ สำคัญที่สุดอันดับแรก คือข้อใด",
+                choices: [
+                    "ดูแลให้ได้รับยาปฏิชีวนะ (Antibiotics) ทางหลอดเลือดดำ และรายงานแพทย์เตรียมยุติการตั้งครรภ์",
+                    "ดูแลให้ยา Corticosteroid เพื่อกระตุ้นปอดทารก และรอดูอาการ (Expectant management)",
+                    "ดูแลให้ยายับยั้งการเจ็บครรภ์คลอด (Tocolytic drugs) เพื่อยืดอายุครรภ์ให้ครบ 37 สัปดาห์",
+                    "เช็ดตัวลดไข้ (Tepid sponge) ให้ยา Paracetamol และตรวจคลื่นเสียงความถี่สูง (Ultrasound) ประเมินปริมาณน้ำคร่ำ"
+                ],
+                ans: 1,
+                correct_exp: "ผู้ป่วยรายนี้มีภาวะน้ำเดินนานเกิน 18 ชั่วโมง (Prolonged PROM) และมีอาการแสดงของการ ติดเชื้อในโพรงมดลูก (Chorioamnionitis) อย่างชัดเจน ได้แก่ ไข้สูง ชีพจรแม่เร็วหัวใจลูกเต้นเร็ว (Fetal tachycardia >160) น้ำคร่ำมีกลิ่นเหม็น และเม็ดเลือดขาวสูง เมื่อเกิดภาวะติดเชื้อรุนแรงเช่นนี้ ไม่สามารถประคับประคองครรภ์ต่อไปได้แล้วไม่ว่าอายุครรภ์จะเท่าใดเป้าหมายการรักษาคือต้องให้ยาปฏิชีวนะทาง IV ทันที และรายงานแพทย์เพื่อเตรียม “ให้คลอด/ยุติการตั้งครรภ์” ทันที เพื่อรักษาชีวิตมารดาและทารกจากภาวะ Sepsis",
+                wrong_exp: "• ข้อ 2 และ 3: การให้ยากระตุ้นปอดและยายับยั้งคลอด จะใช้ในเคส PROM ที่ \"ยังไม่มีการติดเชื้อ” แต่ถ้าติดเชื้อแล้ว เป็นข้อห้ามในการยืดอายุครรภ์เด็ดขาด<br>• ข้อ 4: การลดไข้เป็นการแก้ปลายเหตุ ไม่ใช่การจัดการกับภาวะวิกฤตที่ต้นเหตุ",
+                trick: "ถุงน้ำแตก (PROM) -> ให้เช็คไข้และกลิ่นน้ำคร่ำ -> ถ้ามีไข้ + น้ำเหม็น + FHR เร็ว = ติดเชื้อ (Chorioamnionitis) -> ห้ามยื้อครรภ์! เตรียมแทง IV ให้ยาฆ่าเชื้อ และเตรียมทำคลอดทันที!",
+                flip_trick: "หากโจทย์เปลี่ยนอายุครรภ์เป็น 30 สัปดาห์ มีน้ำเดิน แต่ \"มารดาไม่มีไข้ น้ำคร่ำสีใสไม่มีกลิ่นเหม็น FHR ปกติ\" (ยังไม่มีภาวะ Chorioamnionitis) การพยาบาลที่สำคัญที่สุดอันดับแรกจะเปลี่ยนเป็น \"ดูแลให้ได้รับยา Corticosteroid (เช่น Dexamethasone) ทางหลอดเลือดดำ เพื่อกระตุ้นการทำงานของปอดทารก\" ร่วมกับการให้ยาปฏิชีวนะเพื่อยืดอายุครรภ์ (Expectant management)"
+            },
+            {
+                id: 26,
+                q: "ขณะทำการคลอดทารกมารดาที่เป็นเบาหวาน ศีรษะทารกคลอดออกมาแล้วแต่มีการหดผลุบกลับเข้าไปชิดกับฝีเย็บของมารดา (Turtle sign) พยาบาลจับศีรษะทารกดึงลงล่างเบาๆ แต่ไหล่ทารกไม่เคลื่อนต่ำลงมา (Shoulder dystocia) พยาบาลควรให้การช่วยเหลือเป็น อันดับแรก อย่างไร",
+                choices: [
+                    "ให้ผู้ช่วยพยาบาลขึ้นเตียงและใช้มือกดดันบริเวณยอดมดลูก (Fundal pressure) อย่างแรง",
+                    "ขอความช่วยเหลือ จัดมารดานอนในท่า McRoberts maneuver และใช้มือกดบริเวณเหนือหัวหน่าว (Suprapubic pressure)",
+                    "ดูแลให้ยา Oxytocin ทางหลอดเลือดดำทันทีเพื่อเพิ่มแรงบีบรัดตัวของมดลูก",
+                    "ผลักศีรษะทารกกลับเข้าไปในช่องคลอด (Zavanelli maneuver) และเตรียมผ่าตัดคลอดฉุกเฉิน"
+                ],
+                ans: 2,
+                correct_exp: "ภาวะคลอดติดไหล่ (Shoulder dystocia) เป็นภาวะฉุกเฉินทางสูติกรรม สัญญาณเตือนคือ Turtle sign การช่วยเหลืออันดับแรกที่เป็นมาตรฐานสากล (First-line management) คือ การจัดท่า McRoberts maneuver (จับขาแม่พับงอเข่าชิดอกให้มากที่สุด เพื่อขยายมุมกระดูกเชิงกราน) ร่วมกับการให้ผู้ช่วยกดเหนือหัวหน่าว (Suprapubic pressure) ในทิศทางเฉียงลงล่างและไปทางด้านหน้าของทารก เพื่อดันไหล่หน้าให้หลุดจากใต้กระดูกหัวหน่าว",
+                wrong_exp: "• ข้อ 1: การกดบริเวณยอดมดลูก (Fundal pressure) เป็น ข้อห้ามเด็ดขาด (Strictly contraindicated) ในภาวะคลอดติดไหล่ เพราะจะยิ่งดันให้ไหล่ทารกติดแน่นขึ้นไปอีก และอาจทำให้มดลูกแตกได้<br>• ข้อ 3: Oxytocin ไม่ช่วยแก้ปัญหากระดูกติดกระดูก<br>• ข้อ 4: Zavanelli maneuver (ดันหัวกลับ) เป็นทางเลือกสุดท้าย (Last resort) เมื่อหัตถการอื่นๆ ล้มเหลวทั้งหมด ไม่ใช่ First action",
+                trick: "คลอดติดไหล่ (หัวเต่า/Turtle sign) -> ห้ามกดหลังคา (ยอดมดลูก) -> ให้ กดหน้าต่าง (เหนือหัวหน่าว/Suprapubic) + พับขาแม่ชิดอก (McRoberts) ด่วน!",
+                flip_trick: "หากโจทย์บอกว่า \"พยาบาลจัดท่า McRoberts และกดเหนือหัวหน่าวแล้ว แต่ไหล่ทารกยังคงไม่คลอด\" การช่วยเหลือลำดับต่อไปที่พยาบาลต้องเตรียมอุปกรณ์หรือช่วยแพทย์ทำคือ \"การล้วงทำคลอดแขนหลัง (Delivery of posterior arm)\" หรือ \"การหมุนไหล่ทารก (Woods' corkscrew maneuver)\" ห้ามใช้วิธีดึงศีรษะแรงขึ้นเด็ดขาด"
+            },
+            {
+                id: 27,
+                q: "ภายหลังการคลอดรกสมบูรณ์ได้ 15 นาที พยาบาลประเมินสตรีหลังคลอดพบว่า มีเลือดสดๆ ไหลรินออกทางช่องคลอดอย่างต่อเนื่อง (Continuous trickling of bright red blood) เมื่อคลำประเมินหน้าท้องพบว่า ยอดมดลูกแข็งตัวดี เป็นก้อนกลมอยู่กึ่งกลางระดับสะดือ (Firm, midline fundus) จากลักษณะดังกล่าว พยาบาลควรให้การพยาบาลที่เหมาะสมที่สุดอันดับแรกคือข้อใด",
+                choices: [
+                    "ทำการคลึงยอดมดลูก (Fundal massage) อย่างต่อเนื่องจนกว่าเลือดจะหยุดไหล",
+                    "ประเมินและตรวจหาการฉีกขาดของช่องทางคลอดและฝีเย็บ (Laceration of birth canal) อย่างละเอียด",
+                    "ดูแลให้ยาหดรัดตัวของมดลูก (Methergin) ฉีดเข้ากล้ามเนื้อตามแผนการรักษา",
+                    "รายงานแพทย์เพื่อเตรียมอุปกรณ์สำหรับล้วงรก (Manual removal of placenta) เนื่องจากมีเศษรกค้าง"
+                ],
+                ans: 2,
+                correct_exp: "การวินิจฉัยสาเหตุของภาวะตกเลือดหลังคลอด (PPH) ต้องเริ่มจากการคลำมดลูกเสมอ ในกรณีนี้ \"มดลูกแข็งตัวดี (Firm fundus)\" แสดงว่าไม่ใช่สาเหตุจาก Uterine atony (มดลูกหดรัดตัวไม่ดี) แต่การที่มีเลือดแดงสดไหลรินตลอดเวลา (Trickling) ในขณะที่มดลูกแข็งตัวดี เป็นลักษณะเฉพาะของสาเหตุการตกเลือดจาก \"การฉีกขาดของช่องทางคลอด (Trauma/Laceration)\" พยาบาลจึงต้องประเมินหาจุดที่ฉีกขาด (เช่น บริเวณปากมดลูก ผนังช่องคลอด หรือฝีเย็บ) เพื่อเตรียมอุปกรณ์ให้แพทย์เย็บซ่อมแซม",
+                wrong_exp: "• ข้อ 1 และ 3: การคลึงมดลูกและการให้ยาหดรัดมดลูก จะใช้เมื่อคลำพบมดลูก \"นุ่ม/เหลว (Boggy uterus)\" เท่านั้น เคสนี้มดลูกแข็งดีแล้ว การคลึงซ้ำไม่ได้ช่วยแก้เรื่องช่องคลอดฉีกขาด<br>• ข้อ 4: เศษรกค้างมักทำให้มดลูกหดรัดตัวไม่ดีร่วมด้วย และมักมีเลือดออกเป็นก้อนๆ ไม่ใช่เลือดสดไหลริน และโจทย์บอกแล้วว่ารกคลอดสมบูรณ์",
+                trick: "ตกเลือดหลังคลอด (PPH) ดูที่มดลูก -> ถ้านิ่ม (Atony) = คลึงมดลูก + ให้ยาหดรัด | ถ้าแข็งโป๊กแต่เลือดไหลไม่หยุดเป็นสายน้ำ (Trauma) = เตรียมไฟฉาย/speculum ส่องหาแผลฉีกขาดในช่องคลอด!",
+                flip_trick: "หากโจทย์ระบุว่า \"คลำมดลูกพบว่านุ่ม (Boggy) ลอยสูงเหนือระดับสะดือ และ เอียงไปทางด้านขวา\" สาเหตุหลักที่ทำให้มดลูกไม่หดรัดตัวคือกระเพาะปัสสาวะเต็ม การพยาบาลอันดับแรกที่ต้องทำควบคู่กับการคลึงมดลูกคือ \"ดูแลให้มารดาถ่ายปัสสาวะ หรือสวนปัสสาวะทิ้ง (Catheterization)\" เพื่อให้มดลูกกลับมาอยู่ตรงกลางและหดรัดตัวได้ดี"
+            },
+            {
+                id: 28,
+                q: "ในระยะที่ 3 ของการคลอด ขณะที่รอยังไม่ลอกตัว มดลูกมีลักษณะนุ่ม พยาบาลได้ทำการดึงสายสะดือ (Cord traction) ทันที ผู้คลอดร้องด้วยความเจ็บปวดอย่างรุนแรง หน้าซีด เหงื่อแตก BP Drop เหลือ 80/50 mmHg และพยาบาล สังเกตเห็นก้อนเนื้อสีแดงลักษณะคล้ายกำมะหยี่โผล่พ้นปากช่องคลอดออกมาพร้อมกับมีเลือดออกจำนวนมาก ภาวะแทรกซ้อนนี้คืออะไร และการพยาบาลที่ ถูกต้องที่สุดอันดับแรก คือข้อใด",
+                choices: [
+                    "ปากมดลูกฉีกขาดรุนแรง (Cervical tear); จัดท่านอนศีรษะต่ำ และเตรียมอุปกรณ์เย็บซ่อมแซม",
+                    "รกค้าง (Retained placenta); ดูแลให้ยา Oxytocin ขนาดสูงทาง IV เพื่อบีบไล่รกออกมา",
+                    "มดลูกปลิ้น (Uterine inversion); หยุดให้ยาหดรัดมดลูกทุกชนิด เปิดเส้น IV ให้สารน้ำอย่างรวดเร็วและรายงานแพทย์ทันที",
+                    "ก้อนเลือดคั่งที่ช่องคลอด (Vaginal hematoma); ประคบเย็นบริเวณช่องคลอดและสังเกตอาการ"
+                ],
+                ans: 3,
+                correct_exp: "อาการเจ็บปวดรุนแรง ช็อกอย่างรวดเร็ว (Neurogenic & Hemorrhagic shock) และมีก้อนเนื้อสีแดงโผล่ออกมาทางช่องคลอด ภายหลังจากการดึงสายสะดือขณะมดลูกไม่แข็งตัว คือลักษณะที่ชัดเจนที่สุดของ ภาวะมดลูกปลิ้น (Uterine inversion) เป็นภาวะวิกฤตที่ต้องช่วยชีวิตด่วน การพยาบาลอันดับแรกคือ ห้ามให้ยาหดรัดมดลูก (ต้องหยุด Oxytocin ก่อน) เพราะแพทย์ต้องดันมดลูกกลับเข้าที่ขณะที่มดลูกยังคลายตัวอยู่ หากมดลูกบีบรัดตัวจะดันกลับไม่ได้ พร้อมกันนั้นต้อง Resuscitate แก้ไขภาวะช็อกด้วย IV fluid อย่างรวดเร็ว และตามแพทย์ทันที",
+                wrong_exp: "• ข้อ 1, 2 และ 4: การประเมินลักษณะก้อนเนื้อที่โผล่ออกมาร่วมกับประวัติการดึงสายสะดือก่อนรกลอกตัว ชี้ชัดไปที่มดลูกปลิ้น ไม่ใช่แผลฉีกขาด รกค้าง หรือ Hematorna (Hematoma จะปวดเบ่งรุนแรง คลำได้ก้อนบวมตึงสีม่วงคล้ำที่ฝีเย็บ แต่ไม่มีก้อนกำมะหยี่โผล่ออกมา)",
+                trick: "ดึงสายสะดือตอนมดลูกนิ่ม -> แม่ปวดช็อกรุนแรง + มีก้อนแดงๆ เหมือนกำมะหยี่โผล่ที่จิ๋ม = มดลูกปลิ้น! -> Action: ห้ามคลึง! ห้ามดึงต่อ! หยุดดริปยาบีบมดลูก! ให้น้ำเกลือด่วนและตามหมอมาดันมดลูกกลับ!",
+                flip_trick: "หากโจทย์ไม่ได้มีก้อนแดงๆ โผล่ออกมา (ไม่ใช่มดลูกปลิ้น) แต่บอกว่า \"เวลาผ่านไป 30 นาทีหลังทารกคลอด รกยังไม่ลอกตัว และมีเลือดซึมออกทางช่องคลอด\" การพยาบาลที่ถูกต้องคือ \"รายงานแพทย์เพื่อเตรียมทำหัตถการล้วงรก (Manual removal of placenta) ดูแลให้สารน้ำ IV และเตรียมยาแก้ปวด/ยาสลบ\" ห้ามพยาบาลดึงสายสะดือหรือเค้นหน้าท้องเพื่อบังคับให้รกลอกตัวเด็ดขาด"
+            },
+            {
+                id: 29,
+                q: "หญิงตั้งครรภ์ครรภ์เกินกำหนด (41 สัปดาห์) มีข้อบ่งชี้ในการชักนำการคลอด (Induction of labor) แพทย์ประเมิน Bishop score ได้ 4 คะแนน จึงใส่ยาเหน็บ Prostaglandin E2 (Dinoprostone) ทางช่องคลอดเพื่อเตรียมความพร้อมปากมดลูก (Cervical ripening) ผ่านไป 1 ชั่วโมง พยาบาลประเมินพบ มดลูกหดรัดตัวทุก 1.5 นาที นาน 90 วินาที (Uterine tachysystole) และผล EFM พบ Late deceleration การพยาบาลที่ สำคัญที่สุดอันดับแรก คือข้อใด",
+                choices: [
+                    "ดูแลให้ยา Terbutaline ทางหลอดเลือดดำ เพื่อยับยั้งการหดรัดตัวของมดลูกทันที",
+                    "นำยาเหน็บช่องคลอดออก (Remove vaginal insert) เช็ดล้างทำความสะอาดช่องคลอด ให้ออกซิเจน และจัดท่านอนตะแคงซ้าย",
+                    "ประเมินการเปิดขยายของปากมดลูก (Vaginal examination) เพื่อเตรียมเจาะถุงน้ำคร่ำลดความดันในโพรงมดลูก",
+                    "รายงานแพทย์เพื่อเตรียมทำสูติศาสตร์หัตถการช่วยคลอดด้วยเครื่องดึงสุญญากาศ (Vacuum extraction)"
+                ],
+                ans: 2,
+                correct_exp: "มารดามีภาวะมดลูกหดรัดตัวมากผิดปกติ (Uterine tachysystole: > 5 ครั้งใน 10 นาที หรือหดตัวนาน > 90 วินาที) ทำให้ทารกขาดออกซิเจน (Late deceleration) ซึ่งเป็นผลข้างเคียงโดยตรงจากยา Prostaglandin การพยาบาลอันดับแรกที่เป็นไปตามหลักการ Resuscitation มารดาและทารกคือ \"กำจัดสาเหตุ\" โดยการนำยาออกหรือเช็ดเจลออกให้หมดทันทีร่วมกับการให้ออกซิเจนและจัดท่านอนตะแคงซ้ายเพื่อเพิ่มเลือดไปเลี้ยงรก (Intrauterine resuscitation)",
+                wrong_exp: "• ข้อ 1: ยา Terbutaline อาจต้องใช้เป็นลำดับถัดไป หากนำยาเหน็บออกแล้วมดลูกยังบีบตัวไม่หยุด แต่ First action ต้องเอาต้นเหตุออกก่อนเสมอ<br>• ข้อ 3 และ 4: เป็นการแทรกแซงที่ไม่เหมาะสมในขณะที่ทารกกำลัง Distress อย่างหนัก และปากมดลูกน่าจะยังเปิดไม่พอสำหรับการทำ V/E (Bishop score เพิ่งได้ 4)",
+                trick: "เหน็บยาช่องคลอดเร่งคลอด -> มดลูกบีบถี่เกิน (ท้องแข็งค้าง) / ลูกหัวใจเต้นตก (Late drop) -> ล้วงยาออก/เช็ดยาออกให้ไวที่สุด! -> ตะแคงซ้าย + ให้ออกซิเจน",
+                flip_trick: "หากโจทย์เปลี่ยนจากการเหน็บยาช่องคลอด เป็นการ \"ให้ยา Oxytocin ทางหลอดเลือดดำ (IV Drip)\" แล้วเกิดภาวะมดลูกหดรัดตัวถี่เกินไป (Tachysystole) และทารกหัวใจเต้นช้า (Late deceleration) การพยาบาลอันดับแรกที่ต้องทำทันทีคือ \"ปิดการให้ยา Oxytocin (Off Oxytocin drip) ทันที\" จากนั้นจึงตะแคงซ้าย ให้ออกซิเจน และรายงานแพทย์"
+            },
+            {
+                id: 30,
+                q: "ในระยะที่ 2 ของการคลอด ผู้คลอดมีภาวะอ่อนเพลียหมดแรงเบ่ง (Maternal exhaustion) ปากมดลูกเปิดหมด Station +2 แพทย์ตัดสินใจทำหัตถการช่วยคลอดด้วยเครื่องดูดสุญญากาศ (Vacuum extraction) ขณะที่แพทย์กำลังดึงตามจังหวะการหดรัดตัวของมดลูก ถ้วยสุญญากาศหลุดออกจากศีรษะทารก (Pop-off) เป็นครั้งที่ 2 FHR ปกติ 140 bpm พยาบาลควรมีความเข้าใจและปฏิบัติการพยาบาลข้อใดเหมาะสมที่สุด",
+                choices: [
+                    "เตรียมปรับเพิ่มแรงดันสุญญากาศให้สูงขึ้นเพื่อป้องกันการหลุดในครั้งที่ 3",
+                    "แนะนำให้ผู้คลอดพักการเบ่ง และรอให้มดลูกหดรัดตัวครั้งต่อไปจึงค่อยใส่ถ้วยดูดใหม่เป็นครั้งที่ 3",
+                    "หยุดการใช้เครื่องดูดสุญญากาศ และรายงานเตรียมความพร้อมสำหรับการผ่าตัดคลอด (Cesarean section) ทันที",
+                    "ประสานแพทย์เพื่อเปลี่ยนมาใช้คีมช่วยคลอด (Forceps extraction) แทนทันทีเพื่อให้การคลอดสิ้นสุด"
+                ],
+                ans: 3,
+                correct_exp: "ตามมาตรฐานความปลอดภัยในการใช้เครื่องดูดสุญญากาศช่วยคลอด (Vacuum Extraction Guidelines) อนุญาตให้เกิดถ้วยหลุด (Pop-off หรือ Loss of suction) ได้ ไม่เกิน 2-3 ครั้ง (ขึ้นอยู่กับ Guideline แต่ส่วนใหญ่ยอมรับที่ 2 ครั้ง) หากหลุดเป็นครั้งที่ 2 (หรือ 3) ถือว่าหัตถการล้มเหลว (Failed vacuum) การดึงซ้ำหรือพยายามต่อจะเพิ่มความเสี่ยงต่อการเกิดก้อนเลือดคั่งในสมองทารก (Cephalohematoma / Intracranial hemorrhage) อย่างรุนแรง ข้อบ่งชี้ต่อไปคือต้องยุติการคลอดทางช่องคลอดและเปลี่ยนไปทำ ผ่าตัดคลอด (C/S) ทันที",
+                wrong_exp: "• ข้อ 1: การเพิ่มแรงดันเกินมาตรฐานจะทำให้หนังศีรษะทารกฉีกขาดและอันตรายถึงสมอง<br>• ข้อ 2: ไม่ควรพยายามใส่ถ้วยซ้ำหากหลุดครบโควต้าแล้ว<br>• ข้อ 4: การเปลี่ยนเครื่องมือจาก Vacuum เป็น Forceps ทันที (Sequential instrument use) เป็นข้อห้าม เพราะจะเพิ่มอัตราการบาดเจ็บต่อสมองทารกและช่องคลอดมารดาอย่างมหาศาล",
+                trick: "ช่วยคลอด Vacuum -> ถ้วยหลุด (Pop-off) ได้มากสุดแค่ 2 ครั้ง -> ถ้าหลุดครบแล้วห้ามทำต่อ ห้ามเปลี่ยนไปใช้คีม -> ส่งเข้าห้องผ่าตัด (C/S) อย่างเดียวเพื่อเซฟสมองเด็ก!",
+                flip_trick: "หากโจทย์ถามถึงภาวะแทรกซ้อนที่พบได้บ่อยที่สุดในทารกที่คลอดด้วยเครื่องดึงสุญญากาศ ให้ตอบ \"Cephalohematoma (ภาวะเลือดคั่งใต้เยื่อหุ้มกระดูกกะโหลกศีรษะ)\" ทริคการแยกคือ ก้อนโนจะ \"ไม่ข้ามรอยต่อกระดูก (Suture) และมักเห็นชัดเจนขึ้นในวันที่ 2-3 หลังคลอด พยาบาลต้องอธิบายให้มารดาเข้าใจว่าก้อนนี้จะค่อยๆ ยุบหายไปเอง ห้ามเจาะหรือดูดออก"
+            },
+            {
+                id: 31,
+                q: "หญิงหลังคลอดบุตรคนที่ 2 ครรภ์ครบกำหนด มีประวัติตกเลือดหลังคลอดรุนแรง (Severe PPH) ในระยะที่ 4 ของการคลอดจนเกิดภาวะช็อก (Hypovolemic shock) และได้รับเลือดทดแทน ปัจจุบันมารดามาตรวจตามนัดหลังคลอด 4 สัปดาห์ บ่นว่า \"รู้สึกอ่อนเพลียมาก ขี้หนาว เต้านมไม่คัดตึงเลย และไม่มีน้ำนมไหลมาตั้งแต่หลังคลอด\" (Agalactia) จากประวัติและอาการแสดงดังกล่าว มารดามีแนวโน้มที่จะเกิดภาวะแทรกซ้อนใดมากที่สุด และต้องตรวจทางห้องปฏิบัติการค่าใดเพิ่มเติม",
+                choices: [
+                    "Late Postpartum Hemorrhage; ตรวจความสมบูรณ์ของเม็ดเลือด (CBC) และระดับธาตุเหล็ก",
+                    "Sheehan's syndrome; ตรวจระดับฮอร์โมนโปรแลคติน (Prolactin) และฮอร์โมนไทรอยด์ (Thyroid hormones)",
+                    "Postpartum Depression; ประเมินแบบคัดกรองภาวะซึมเศร้า (EPDS)",
+                    "Subinvolution of the uterus; ตรวจอัลตราซาวด์ (Ultrasound) เพื่อหาเศษรกค้าง"
+                ],
+                ans: 2,
+                correct_exp: "ผู้ป่วยที่มีประวัติตกเลือดหลังคลอดรุนแรงจนช็อก จะทำให้เลือดไปเลี้ยงต่อมใต้สมองส่วนหน้า (Anterior pituitary gland) ไม่เพียงพอจนเกิดเนื้อตาย ภาวะนี้เรียกว่า Sheehan's syndrome (Postpartum pituitary necrosis) อาการคลาสสิกที่มักเป็นสัญญาณแรกคือ \"ไม่มีน้ำนม (Agalactia)\" เนื่องจากขาดฮอร์โมน Prolactin และตามมาด้วยอาการขาดฮอร์โมนอื่นๆ เช่นอ่อนเพลีย ขี้หนาว (ขาด Thyroid) และไม่มีประจำเดือน (Amenorrhea) การวินิจฉัยพยาบาลต้องส่งต่อแพทย์เพื่อเจาะดูระดับฮอร์โมนเหล่านี้",
+                wrong_exp: "• ข้อ 1 และ 4: อาการของ Late PPH และ Subinvolution จะมาด้วยเรื่อง \"เลือดออกทางช่องคลอดผิดปกติ (Prolonged lochia rubra)\" ไม่ใช่อาการไม่มีน้ำนม<br>• ข้อ 3: อาการอ่อนเพลียอาจคล้ายซึมเศร้า แต่ประวัติการตกเลือดรุนแรงและเต้านมไม่คัดตึงชี้ไปที่ปัญหาทางสรีรวิทยา (Endocrine) มากกว่าจิตใจ",
+                trick: "ช็อกตอนคลอด (PPH) -> ต่อมใต้สมองตาย -> ฮอร์โมนพัง -> \"ไม่มีนม (Prolactin) ไม่มีเมนส์ (FSH/LH) ขี้หนาว (TSH)\" = Sheehan's syndrome",
+                flip_trick: "ถ้าโจทย์ถามถึง Late PPH (ตกเลือดหลังคลอด 24 ชม. - 12 สัปดาห์) สาเหตุอันดับ 1 คือ \"เศษรกค้าง (Retained placental fragments)\" การพยาบาลที่สำคัญคือ ดูแลให้ยา Methergin ตามแผนการรักษา และเตรียมขูดมดลูก (Curettage)"
+            },
+            {
+                id: 32,
+                q: "หญิงหลังคลอดครรภ์แรก ได้รับการช่วยคลอดด้วยเครื่องดึงสุญญากาศ (Vacuum extraction) มีการตัดฝีเย็บแบบ Mediolateral episiotomy ขณะนี้อยู่พักฟื้นในหอผู้ป่วยหลังคลอดชั่วโมงที่ 4 ผู้ป่วยกดกริ่งเรียกพยาบาล บ่นว่า \"ปวดหน่วงบริเวณแผลฝีเย็บและทวารหนักอย่างรุนแรงมาก คล้ายอยากถ่ายอุจจาระตลอดเวลา (Tenesmus)\" สัญญาณชีพ BP 90/60 mmHg, HR 110 ครั้ง/นาที ยอดมดลูกหดรัดตัวแข็งดีอยู่ระดับสะดือ เลือดออกทางช่องคลอดซุ่มผ้าอนามัย 1 แผ่นใน 2 ชั่วโมง การพยาบาลที่ สำคัญที่สุดอันดับแรกคือข้อใด",
+                choices: [
+                    "จัดท่านอนตะแคงซ้าย และคลึงยอดมดลูกให้แข็งตัวอย่างต่อเนื่อง",
+                    "ตรวจประเมินบริเวณแผลฝีเย็บอย่างละเอียด และประคบเย็น (Ice pack) ทันที",
+                    "สวนอุจจาระ (Enema) เพื่อลดความดันในลำไส้ตรงและบรรเทาอาการปวดหน่วง",
+                    "ดูแลให้ยาแก้ปวด (Analgesic drug) ทางหลอดเลือดดำตามแผนการรักษาและให้ผู้ป่วยพักผ่อน"
+                ],
+                ans: 2,
+                correct_exp: "อาการปวดหน่วงรุนแรงที่ฝีเย็บหรือทวารหนัก (Tenesmus) คล้ายอยากเบ่งอุจจาระ ร่วมกับสัญญาณชีพที่เริ่มแสดงภาวะช็อก (ความดันต่ำ ชีพจรเร็ว) แต่มดลูกยังแข็งตัวดีและเลือดออกภายนอกไม่มาก อาการเหล่านี้เป็นลักษณะเฉพาะเจาะจงของ ภาวะก้อนเลือดคั่งบริเวณช่องคลอด (Vaginal/Vulvar Hematoma) พยาบาลต้องรีบเปิดดูแผลฝีเย็บ หากพบก้อนบวมตึงสีม่วงคล้ำ ให้รีบประคบเย็นเพื่อห้ามเลือดระงับปวด และรายงานแพทย์ทันที (หากก้อนใหญ่ > 5 ซม. ต้องผ่าตัดระบายเลือดออก)",
+                wrong_exp: "• ข้อ 1: มดลูกแข็งตัวดีแล้ว ไม่จำเป็นต้องคลึง<br>• ข้อ 3: ห้ามสวนอุจจาระเด็ดขาด เพราะจะยิ่งไปเพิ่มแรงดันหรือเสียดสีบริเวณก้อนเลือดคั่ง ทำให้แผลปริแตกและตกเลือดในช่องคลอดรุนแรงขึ้น<br>• ข้อ 4: การให้ยาแก้ปวดโดยไม่เปิดประเมินแผลก่อน เป็นความผิดพลาดอย่างร้ายแรง เพราะบดบังอาการวิกฤต",
+                trick: "มดลูกแข็งดี + เลือดออกนอกจิ้มน้อย + แต่แม่หน้ามืด ชีพจรเร็ว + \"ปวดเบ่งก้น/ปวดแผลสุดขีด\" = ก้อนเลือดคั่ง (Hematoma) -> ห้ามสวนก้น! รีบประคบเย็น + ตามหมอมากรีดออก!",
+                flip_trick: "หากโจทย์ระบุว่า \"ตรวจพบก้อนเลือดคั่งขนาดเล็ก (น้อยกว่า 3-5 เซนติเมตร) และผู้ป่วยไม่ได้ปวดรุนแรงมาก สัญญาณชีพปกติ\" การพยาบาลจะเปลี่ยนเป็น \"ประคบเย็น 24 ชั่วโมงแรกเพื่อห้ามเลือด และสังเกตอาการขยายขนาดของก้อนอย่างใกล้ชิด\" ไม่ต้องรีบรายงานแพทย์เพื่อผ่าตัดกรีดระบาย (I&D) เว้นแต่ก้อนจะขยายใหญ่ขึ้นอย่างรวดเร็วหรือปวดจนช็อก"
+            },
+            {
+                id: 33,
+                q: "มารดาหลังคลอดวันที่ 3 คลอดปกติทางช่องคลอด มีประวัติถุงน้ำคร่ำแตกก่อนคลอด 24 ชั่วโมงมารดามีอาการไข้ อุณหภูมิร่างกาย (T) 38.8°C ชีพจร 100 ครั้ง/นาที ตรวจคลำหน้าท้องพบมดลูกระดับต่ำกว่าสะดือ 1 นิ้ว กดเจ็บที่มดลูก (Uterine tenderness) และน้ำคาวปลามีสีแดงคล้ำ มีกลิ่นเหม็นเน่า (Foul-smelling lochia) ข้อใดคือการพยาบาลที่ เหมาะสมที่สุด เพื่อป้องกันการแพร่กระจายของการติดเชื้อและส่งเสริมการระบายน้ำคาวปลา",
+                choices: [
+                    "จัดท่านอนศีรษะสูง (Semi-Fowler's position) และดูแลให้ได้รับยาปฏิชีวนะ (Antibiotics) ตามแผนการรักษา",
+                    "ให้นอนพักบนเตียงในท่านอนราบ (Supine position) อย่างเคร่งครัด เพื่อลดการใช้พลังงาน",
+                    "คลึงยอดมดลูกแรงๆ ทุก 15 นาที เพื่อบีบไล่น้ำคาวปลาที่ค้างอยู่ออกมาให้หมด",
+                    "แนะนำให้งดการให้นมบุตรชั่วคราว เพื่อป้องกันทารกติดเชื้อจากมารดา"
+                ],
+                ans: 1,
+                correct_exp: "มารดามีภาวะเยื่อบุโพรงมดลูกอักเสบ (Postpartum Endometritis / Puerperal infection) สังเกตจาก ไข้สูงในวันที่ 3 (เกิน 24 ชม. แรก), กดเจ็บที่มดลูก, และน้ำคาวปลามีกลิ่นเหม็น การพยาบาลที่สำคัญเพื่อจำกัดการติดเชื้อให้อยู่แค่ในอุ้งเชิงกราน ไม่ให้ลามขึ้นไปข้างบน คือ การจัดท่านอนศีรษะสูง (Semi-Fowler's) เพื่อให้แรงโน้มถ่วงช่วยระบายน้ำคาวปลาที่เป็นหนองออกทางช่องคลอดได้ดีขึ้น ร่วมกับการให้ยาฆ่าเชื้อ",
+                wrong_exp: "• ข้อ 2: นอนราบจะทำให้น้ำคาวปลาขังค้างอยู่ในโพรงมดลูก เชื้อลุกลามได้ง่าย<br>• ข้อ 3: มดลูกที่กำลังอักเสบติดเชื้อ ห้ามคลึงแรงๆ เด็ดขาด เพราะจะทำให้เชื้อโรคกระจายเข้าสู่กระแสเลือด (Septicemia) ได้<br>• ข้อ 4: การติดเชื้อที่มดลูก ไม่ได้ห้ามการให้นมบุตร (Breastfeeding) มารดาสามารถให้นมลูกได้ตามปกติ หากไข้สูงมากอาจปั๊มให้แทน",
+                trick: "ไข้หลังคลอด + น้ำคาวปลาเหม็น + กดเจ็บท้อง = มดลูกอักเสบ -> ห้ามนอนราบ ให้นอนหัวสูง (ระบายหนอง) + ห้ามคลึงมดลูกแรงๆ!",
+                flip_trick: "หากโจทย์หลอกว่า \"มารดาหลังคลอด 12 ชั่วโมงแรก มีไข้ 37.8°C อ่อนเพลีย\" ห้ามตอบว่าติดเชื้อเด็ดขาด! เพราะใน 24 ชั่วโมงแรกหลังคลอด มารดาสามารถมีไข้ต่ำๆ (ไม่เกิน 38°C) ได้จากภาวะขาดน้ำ (Dehydration) หรือการอักเสบตามธรรมชาติของร่างกาย การพยาบาลคือ \"กระตุ้นให้ดื่มน้ำมากๆ (Force fluid) และพักผ่อน\" ไข้จะลดลงเอง"
+            },
+            {
+                id: 34,
+                q: "มารดาหลังคลอดวันที่ 14 มาตรวจตามนัดที่คลินิก มารดาให้ประวัติว่ายังมีเลือดสีแดงสดไหลซึมเปื้อนผ้าอนามัยวันละ 2-3 แผ่น พยาบาลตรวจหน้าท้อง ยังสามารถคลำพบยอดมดลูกอยู่ระดับกึ่งกลางระหว่างสะดือและหัวหน่าว สัญญาณชีพปกติ ไม่มีไข้ น้ำคาวปลาไม่มีกลิ่นเหม็น จากการประเมินภาวะนี้ การพยาบาลในข้อใดควรดำเนินการเป็นอันดับแรก",
+                choices: [
+                    "อธิบายให้มารดาเข้าใจว่าเป็นอาการปกติที่พบได้ในมารดาที่ให้นมบุตรไม่สม่ำเสมอ",
+                    "ซักประวัติและตรวจสอบว่ามารดามีการกลั้นปัสสาวะเป็นประจำหรือไม่",
+                    "รายงานแพทย์เพื่อประเมินภาวะมดลูกเข้าอู่ช้า (Subinvolution) และเตรียมความพร้อมสำหรับการทำอัลตราซาวด์",
+                    "เตรียมเครื่องมือสำหรับการขูดมดลูก (Curettage) ทันทีที่ห้องตรวจ"
+                ],
+                ans: 3,
+                correct_exp: "ตามสรีรวิทยาหลังคลอด มดลูกจะหดรัดตัวเล็กลง (Involution) วันละ 0.5-1 นิ้ว และ ควรคลำไม่พบยอดมดลูกทางหน้าท้องแล้ว (มดลูกลงไปอยู่ในอุ้งเชิงกราน) ภายในวันที่ 10-14 หลังคลอด การที่วันที่ 14 ยังคลำมดลูกเจอลอยสูงอยู่ และยังมีเลือดแดงสด (Lochia rubra ควรหมดไปตั้งแต่วันที่ 3-4) เป็นอาการของ ภาวะมดลูกเข้าอู่ช้า (Subinvolution of the uterus) สาเหตุมักเกิดจากเศษรกค้าง หรือติ่งเนื้อ (Placental polyp) พยาบาลต้องรายงานแพทย์เพื่อทำ Ultrasound ยืนยันสาเหตุและพิจารณาให้ยาหดรัดมดลูก (Methergin) ต่อไป",
+                wrong_exp: "• ข้อ 1: ผิดปกติแน่นอน วันที่ 14 ไม่ควรมีเลือดสดและคลำมดลูกไม่ควรเจอ<br>• ข้อ 2: กระเพาะปัสสาวะเต็มมักทำให้มดลูกลอยสูงในช่วงวันแรกๆ หลังคลอด แต่ไม่ใช่วันที่ 14<br>• ข้อ 4: การขูดมดลูกเป็นการรักษา แต่ต้อง Ultrasound ประเมินก่อนเสมอ ไม่ทำทันที",
+                trick: "วันที่ 10-14 หลังคลอด -> มดลูกต้องมุดลงกระดูกเชิงกราน (คลำหน้าท้องไม่เจอ) + น้ำคาวปลาต้องเป็นสีเหลืองขาว (Alba) -> ถ้ายังคลำเจอ + เลือดแดงสดอยู่ = Subinvolution (มดลูกเข้าอู่ช้า)",
+                flip_trick: "หากโจทย์ถามถึงยารักษาหลักที่แพทย์มักสั่งให้ในภาวะนี้ ให้ตอบ \"ยา Methylergonovine (Methergin) ชนิดรับประทาน\" เพื่อช่วยบีบรัดมดลูก และพยาบาลต้องแนะนำให้มารดา \"ให้นมบุตรอย่างสม่ำเสมอ\" เพราะการที่ทารกดูดนมจะกระตุ้นฮอร์โมน Oxytocin ตามธรรมชาติ ซึ่งช่วยให้มดลูกเข้าอู่เร็วที่สุด"
+            },
+            {
+                id: 35,
+                q: "หญิงหลังคลอดวันที่ 3 ด้วยวิธีการผ่าตัดคลอด (Cesarean section) บ่นว่า \"ปวดบวมที่น่องขาข้างซ้ายมาก\" พยาบาลตรวจพบว่าน่องข้างซ้ายมีลักษณะบวม แดง ร้อน และเมื่อพยาบาลทำการทดสอบโดยให้มารดาเหยียดขาตรงและดันปลายเท้าเข้าหาลำตัว (Dorsiflexion of the foot) มารดาร้องบอกว่า เจ็บแปล๊บที่น่องอย่างรุนแรง (Positive Homan's sign) ข้อใดคือข้อห้ามที่ อันตรายที่สุด (Absolute contraindication) ในการพยาบาลผู้ป่วยรายนี้",
+                choices: [
+                    "การให้นอนพักผ่อนบนเตียง (Strict bed rest) และยกขาข้างซ้ายสูง (Elevate leg)",
+                    "การประคบอุ่น (Warm compress) บริเวณน่องข้างซ้ายที่ปวด",
+                    "การบีบนวดคลึงบริเวณน่อง (Massage the calf) เพื่อกระตุ้นการไหลเวียนเลือดและลดปวด",
+                    "การให้ยาต้านการแข็งตัวของเลือด (Anticoagulant therapy) เช่น Heparin ตามแผนการรักษา"
+                ],
+                ans: 3,
+                correct_exp: "ผู้ป่วยมีอาการของภาวะหลอดเลือดดำอักเสบและมีลิ่มเลือดอุดตัน (Deep Vein Thrombosis: DVT / Phlebitis) สังเกตจากน่องบวมแดงร้อน และ Homan's sign ให้ผลบวก ข้อห้ามโดยเด็ดขาดคือ \"ห้ามบีบนวดคลึงบริเวณขาหรือน่องเด็ดขาด\" เพราะการนวดจะทำให้ก้อนลิ่มเลือด (Thrombus) ที่เกาะอยู่ที่ผนังหลอดเลือดหลุดลอยไปตามกระแสเลือด (Embolus) และไปอุดตันที่ปอด (Pulmonary Embolism: PE) ทำให้มารดาเสียชีวิตเฉียบพลันได้",
+                wrong_exp: "• ข้อ 1, 2 และ 4: เป็น \"สิ่งที่ควรทำ (Nursing Intervention)\" ในการดูแลผู้ป่วย DVT คือ ให้ นอนนิ่งๆ ห้ามเดิน ยกขาสูง ประคบอุ่นลดบวม และให้ยาละลายลิ่มเลือด",
+                trick: "ขาบวมแดง + ดันปลายเท้าแล้วเจ็บน่อง (Homan's sign) = DVT (ลิ่มเลือดอุดตัน) -> ห้ามนวด ห้ามเดิน ห้ามประคบเย็น! ให้นอนนิ่งๆ ยกขาสูง ประคบอุ่น ให้ยา Heparin",
+                flip_trick: "หากโจทย์เพิ่มอาการว่า \"จู่ๆ มารดามีอาการหายใจหอบเหนื่อยรุนแรง (Dyspnea) เจ็บหน้าอก (Chest pain) ไอมีเลือดปน และเขียวคล้ำ (Cyanosis)\" ให้สงสัยทันทีว่าลิ่มเลือดหลุดไปอุดตันที่ปอด (PE) การพยาบาลอันดับแรกคือ \"จัดท่านอนศีรษะสูง ให้ออกซิเจนความเข้มข้นสูง (High flow) ทันที และตามแพทย์ด่วน\" * เรื่องการให้นม: หากมารดาได้รับยาละลายลิ่มเลือด (Heparin/Warfarin) มารดา \"ยังสามารถให้นมบุตรได้ตามปกติ\" ยาไม่ผ่านน้ำนมในปริมาณที่เป็นอันตราย"
+            },
+            {
+                id: 36,
+                q: "มารดาหลังคลอด 3 สัปดาห์ มาโรงพยาบาลด้วยอาการไข้สูง 39.0°C หนาวสั่น ปวดเมื่อยตามตัว ตรวจเต้านมข้างขวาพบว่า บวมแดง ร้อน ผิวหนังตึงเป็นมัน และคลำพบก้อนนุ่มๆ มีการกระเพื่อมของของเหลวอยู่ภายใน (Fluctuation positive) แพทย์วินิจฉัยว่าเป็นฝีที่เต้านม (Breast abscess) และเตรียมทำการกรีดระบายหนอง (Incision and Drainage: I&D) พยาบาลควรให้คำแนะนำเกี่ยวกับการให้นมบุตรในเต้านมข้างขวา (ข้างที่เป็นฝี) อย่างไร",
+                choices: [
+                    "ให้บุตรดูดนมจากเต้านมข้างขวาบ่อยขึ้น เพื่อช่วยระบายหนองและน้ำนมออกให้หมด",
+                    "งดให้บุตรดูดนมจากเต้านมข้างขวาโดยเด็ดขาดจนกว่าแผลจะหาย และไม่ต้องบีบน้ำนมออก",
+                    "ให้หยุดให้บุตรดูดจากเต้านมข้างขวา แต่ต้องบีบหรือปั๊มน้ำนมข้างนั้นทิ้ง (Pump and dump) เพื่อป้องกันเต้านมคัดตึง",
+                    "นำน้ำนมจากเต้านมข้างขวาที่ปั๊มได้ ไปต้มฆ่าเชื้อก่อนนำมาป้อนบุตร"
+                ],
+                ans: 3,
+                correct_exp: "ในกรณีที่เป็นฝีที่เต้านม (Breast abscess) จนต้องกรีดระบายหนอง น้ำนมในข้างนั้นอาจมีการปนเปื้อนเชื้อแบคทีเรียและหนอง จึงต้องงดให้ลูกดูดจากเต้านมข้างที่เป็นฝีชั่วคราว (ส่วนข้างที่ปกติให้ลูกดูดได้ตามปกติ) อย่างไรก็ตาม เพื่อรักษาปริมาณการสร้างน้ำนม (Lactation) และป้องกันไม่ให้เต้านมคัดตึงจนอักเสบซ้ำซ้อน มารดา ต้องปั๊มหรือบีบน้ำนมข้างที่เป็นฝีทิ้งไป (Pump and dump) สม่ำเสมอตามรอบจนกว่าแผลจะหายและหยุดยาฆ่าเชื้อ",
+                wrong_exp: "• ข้อ 1: ห้ามให้ลูกดูดนมที่มีหนองปนเปื้อนเด็ดขาด (ต่างจากภาวะท่อน้ำนมอุดตันหรือเต้านมอักเสบระยะแรกที่ยังไม่มีหนอง ซึ่งให้ลูกดูดได้)<br>• ข้อ 2: การไม่บีบน้ำนมออกเลย จะทำให้เต้านมคัดตึงรุนแรง น้ำนมหยุดสร้าง และฝีอาจลุกลาม<br>• ข้อ 4: ไม่นิยมนำน้ำนมที่ปนเปื้อนหนองมาต้มให้ทารกกิน",
+                trick: "ท่อน้ำนมอุดตัน (ก้อนแข็ง ไม่ไข้) = ประคบอุ่น นวดคลึง ให้ลูกดูดข้างนั้นบ่อยๆ | เต้านมอักเสบ (Mastitis - บวมแดงเป็นรูปลิ่ม มีไข้) = ประคบอุ่น ให้ลูกดูดต่อได้เลย ยาฆ่าเชื้อกินได้ | ฝีที่เต้านม (Abscess - มีหนองกระเพื่อม I&D) = ห้ามลูกดูดข้างนั้น! ให้ปั๊มทิ้ง (ข้างดีดูดได้)",
+                flip_trick: "หากโจทย์ระบุว่าเป็น \"เต้านมอักเสบ (Mastitis)\" คือบวมแดง มีไข้ แต่ \"ยังไม่มีหนองหรือ Fluctuation positive\" การพยาบาลจะพลิกจากหน้ามือเป็นหลังมือเลย คือ \"ต้องให้ทารกดูดนมจากข้างที่อักเสบต่อไปได้เลย (หรือปั๊มออกให้เกลี้ยงเต้า)\" เพื่อระบายน้ำนมไม่ให้ค้าง ประคบอุ่นก่อนให้นม และมารดาสามารถทานยาปฏิชีวนะได้"
+            },
+            {
+                id: 37,
+                q: "มารดาหลังคลอด 2 สัปดาห์ สามีพามาโรงพยาบาลพร้อมทารก สามีให้ประวัติว่า มารดามีอาการนอนไม่หลับมา 3 วัน หวาดระแวง และวันนี้ มารดามีอาการพูดคนเดียว และบอกสามีว่า \"ได้ยินเสียงสวรรค์สั่งให้เอาลูกไปทิ้งน้ำ เพราะเด็กคนนี้เป็นปีศาจมาเกิด\" จากการประเมินภาวะวิกฤตทางจิตเวช (Postpartum psychosis) การพยาบาลที่ เร่งด่วนและสำคัญที่สุดอันดับแรก เพื่อความปลอดภัยคือข้อใด",
+                choices: [
+                    "จัดสิ่งแวดล้อมให้สงบ ลดการกระตุ้น และพูดคุยให้มารดาผ่อนคลายเพื่อดึงสติกลับสู่โลกความจริง",
+                    "แยกรักษาตัวมารดาไว้ในโรงพยาบาล และแยกทารกให้อยู่ในการดูแลของสามีหรือญาติทันที",
+                    "ประเมินแบบคัดกรองความซึมเศร้า (EPDS) และสอนสามีเกี่ยวกับการให้กำลังใจมารดา",
+                    "ดูแลให้มารดาให้นมบุตรตามปกติเพื่อเสริมสร้างสายใยผูกพัน (Bonding) ภายใต้การดูแลของพยาบาล"
+                ],
+                ans: 2,
+                correct_exp: "อาการหูแว่ว ประสาทหลอน (Hallucinations) และมีความคิดหลงผิด (Delusions) ที่เกี่ยวข้องกับการทำร้ายทารก เป็นอาการคลาสสิกของ โรคจิตหลังคลอด (Postpartum Psychosis) ถือเป็นภาวะฉุกเฉินทางการแพทย์และจิตเวช (Psychiatric emergency) ที่มีความเสี่ยงสูงมากที่มารดาจะฆ่าตัวตายหรือฆ่าทารก (Infanticide) Priority อันดับ 1 คือ \"ความปลอดภัย (Safety)\" ต้องแยกมารดากับทารกออกจากกันทันทีโดยเด็ดขาด และรับมารดาไว้รักษาในโรงพยาบาลเพื่อรับยาต้านอาการโรคจิต (Antipsychotic drugs)",
+                wrong_exp: "• ข้อ 1: การพูดคุยด้วยเหตุผลหรือดึงสติ ใช้ไม่ได้ผลกับคนไข้ที่มีอาการทางจิตหูแว่วหลงผิด (Psychosis)<br>• ข้อ 3: การประเมิน EPDS ใช้สำหรับ \"ภาวะซึมเศร้า (Depression)\" แต่เคสนี้ข้ามขั้นไปเป็น Psychosis แล้ว และการให้สามีดูแลอยู่ที่บ้านไม่ปลอดภัย<br>• ข้อ 4: ห้ามปล่อยให้ทารกอยู่กับมารดาแม้จะมีพยาบาลอยู่ด้วย เพราะมารดาอาจเกิดพฤติกรรมก้าวร้าวทำร้ายเด็กได้ตลอดเวลา",
+                trick: "Baby Blues = ร้องไห้ไม่มีเหตุผล หายเองใน 2 สัปดาห์ (ดูแลให้กำลังใจ) | Postpartum Depression = ซึมเศร้า จมดิ่ง เกิน 2 สัปดาห์ (ประเมิน EPDS ส่งพบจิตแพทย์) | Postpartum Psychosis = หูแว่ว ภาพหลอน จะฆ่าลูก -> ฉุกเฉิน! แยกลูกแยกแม่ทันที!",
+                flip_trick: "ถ้าร้องไห้ หงุดหงิด อารมณ์แปรปรวน แต่ \"เป็นในช่วง 2-3 วันแรก และหายไปเองใน 2 สัปดาห์\" = Baby Blues (แค่ให้กำลังใจและคนช่วยเลี้ยงลูก) | ถ้าเศร้าดิ่ง ไม่อยากเลี้ยงลูก รู้สึกไร้ค่า และ \"เป็นนานเกิน 2 สัปดาห์\" = Postpartum Depression (PPD) (ต้องคัดกรองด้วยแบบประเมิน EPDS และส่งพบจิตแพทย์ แต่ยังไม่ต้องถึงขั้นแยกลูกแยกแม่รุนแรงเหมือน Psychosis เว้นแต่มีแผนจะทำร้ายตนเอง/ผู้อื่น)"
+            },
+            {
+                id: 38,
+                q: "ทารกแรกเกิดอายุครรภ์ 38 สัปดาห์ คลอดปกติ คลอดออกมามีภาวะตัวอ่อนปวกเปียก (Floppy) ไม่หายใจ พยาบาลได้ทำการให้ความอบอุ่น เช็ดตัว เคลียร์ทางเดินหายใจ และกระตุ้นแล้ว ทารกยังคงไม่หายใจ (Apnea) อัตราการเต้นของหัวใจ (HR) 50 ครั้ง/นาที จึงได้ทำการช่วยหายใจด้วยแรงดันบวก (PPV) อย่างมีประสิทธิภาพผ่านไป 30 วินาที ประเมินซ้ำพบว่า หน้าอกมีการขยับขึ้นลงดี (Effective ventilation) แต่อัตราการเต้นของหัวใจยังคงอยู่ที่ 40 ครั้ง/นาที การพยาบาลที่ต้องดำเนินการ เป็นอันดับต่อไปทันที คือข้อใด",
+                choices: [
+                    "ทำการใส่ท่อช่วยหายใจ (Endotracheal intubation) และให้ยา Epinephrine ทางหลอดเลือดดำทันที",
+                    "ทำการนวดหัวใจ (Chest compressions) สลับกับการช่วยหายใจ (PPV) ด้วยอัตราส่วน 3:1 และให้ออกซิเจน 100%",
+                    "ทำการช่วยหายใจด้วยแรงดันบวก (PPV) ต่อไปอีก 30 วินาที และประเมินอัตราการเต้นของหัวใจซ้ำ",
+                    "ใช้ลูกสูบยางแดง (Bulb syringe) ดูดเสมหะในปากและจมูกซ้ำอีกครั้ง เผื่อมีเมือกอุดตัน"
+                ],
+                ans: 2,
+                correct_exp: "ตามแนวทางการกู้ชีพทารกแรกเกิด (Neonatal Resuscitation Program: NRP 8th Edition) หากทารกได้รับ PPV อย่างมีประสิทธิภาพ (สังเกตจากหน้าอกขยับ) เป็นเวลา 30 วินาทีแล้ว แต่ \"อัตราการเต้นของหัวใจยังคงน้อยกว่า 60 ครั้ง/นาที (< 60 bpm)\" ข้อบ่งชี้ขั้นต่อไปคือ ต้องเริ่มทำการนวดหัวใจ (Chest compressions) โดยประสานงานกับผู้ช่วยหายใจ (PPV) ในอัตราส่วน นวดหัวใจ 3 ครั้ง ต่อ หายใจ 1 ครั้ง (3:1) รวม 120 ครั้ง/นาที พร้อมกับปรับความเข้มข้นของออกซิเจนเป็น 100%",
+                wrong_exp: "• ข้อ 1: ยา Epinephrine จะให้ก็ต่อเมื่อ \"นวดหัวใจร่วมกับ PPV 100% O2 ไปแล้วอย่างน้อย 60 วินาที แต่ HR ยัง < 60 bpm\" ไม่ได้ให้ทันที<br>• ข้อ 3: ถ้า HR<60 หลังทำ PPV ไปแล้ว 30 วินาที ห้ามมัวแต่ทำ PPV ต่อ ต้องเริ่มกดหน้าอกเลย<br>• ข้อ 4: หน้าอกขยับดีแล้ว แปลว่าทางเดินหายใจโล่ง ไม่จำเป็นต้องเสียเวลา Suction ซ้ำ",
+                trick: "เด็กไม่หายใจ/HR < 100 -> ทำ PPV | ทำ PPV 30 วิ (อกขยับ) แล้ว HR < 60 -> ทำ CPR (กดหน้าอก 3:1 + O2 100%) | ทำ CPR ไป 60 วิ แล้ว HR ยัง < 60 -> ฉีดยา Epinephrine (UVC / ET Tube)",
+                flip_trick: "หากโจทย์บอกว่า \"ทำการนวดหัวใจร่วมกับ PPV 100% O2 ไปแล้วอย่างน้อย 60 วินาที ประเมินซ้ำพบว่า HR ยังคงต่ำกว่า 60 ครั้ง/นาที\" ขั้นตอนต่อไปที่ต้องทำคือ \"เตรียมให้ยา Epinephrine ทางสายสะดือ (Umbilical Venous Catheter: UVC)\" หรือทางท่อช่วยหายใจ (ET tube) | ถ้าทารกหายใจหอบแต่ HR ดี: หากคลอดมา HR > 100 ครั้ง/นาที แต่เด็ก \"หายใจหอบเหนื่อย ปีกจมูกบาน หน้าอกนุ่ม (Retraction)\" ให้ใช้เครื่อง \"CPAP (Continuous Positive Airway Pressure)\" แทนการทํา PPV"
+            },
+            {
+                id: 39,
+                q: "ทารกแรกเกิดอายุครรภ์ 42 สัปดาห์ (Post-term) น้ำคร่ำมีขี้เทาปนเปื้อนลักษณะข้นเหนียว (Thick meconium-stained amniotic fluid) ทารกคลอดออกมามีภาวะ Non-vigorous (ไม่ร้อง ตัวอ่อนปวกเปียกหายใจเฮือก) หลังจากทีมแพทย์ได้ทำการกู้ชีพ (Resuscitation) จนทารกมีสัญญาณชีพคงที่แล้ว ถูกส่งตัวมาสังเกตอาการที่หอผู้ป่วยวิกฤตทารกแรกเกิด (NICU) ภาพถ่ายรังสีทรวงอก (Chest X-ray) พบรอยปื้นกระจายทั่วไป (Patchy infiltrates) และปอดขยายตัวมากเกิน (Hyperinflation) การพยาบาลที่ สำคัญที่สุด ในการดูแลทารกที่มีภาวะสูดสำลักน้ำคร่ำปนขี้เทา (MAS) ระยะนี้คือข้อใด",
+                choices: [
+                    "กระตุ้นให้ทารกร้องบ่อยๆ เพื่อให้ปอดขยายตัวเต็มที่และไล่ขี้เทาออกมา",
+                    "จัดสภาพแวดล้อมให้เงียบสงบ รบกวนทารกให้น้อยที่สุด (Minimal handling) เพื่อป้องกันภาวะความดันหลอดเลือดปอดสูง (PPHN)",
+                    "ดูดเสมหะด้วยสายยาง (Deep suctioning) ลึกถึงหลอดลมคอทุกๆ 1 ชั่วโมง เพื่อเคลียร์ขี้เทาที่ตกค้าง",
+                    "งดให้น้ำและอาหารทางหลอดเลือดดำ (NPO) และเริ่มให้ทารกดูดนมมารดาทันทีเพื่อกระตุ้นลำไส้"
+                ],
+                ans: 2,
+                correct_exp: "ภาวะแทรกซ้อนที่รุนแรงและอันตรายถึงชีวิตที่สุดของทารกที่เป็นโรคสูดสำลักขี้เทา (MAS) คือ ภาวะความดันหลอดเลือดปอดสูงต้านทานในทารกแรกเกิด (Persistent Pulmonary Hypertension of the Newborn: PPHN) ซึ่งจะถูกกระตุ้นให้รุนแรงขึ้นเมื่อทารกเกิดความเครียด (Stress), ขาดออกซิเจน (Hypoxia), หรือถูกกระตุ้น/รบกวนมากเกินไป การพยาบาลที่สำคัญใน NICU คือ Minimal handling / Minimal stimulation (รบกวนเท่าที่จำเป็น) ให้ออกซิเจนอย่างเพียงพอ และหลีกเลี่ยงสิ่งที่ทำให้เด็กร้องหรือเจ็บปวด",
+                wrong_exp: "• ข้อ 1: ห้ามกระตุ้นให้ร้อง เพราะยิ่งร้อง ความต้องการออกซิเจนยิ่งสูง หลอดเลือดปอดจะยิ่งหดเกร็ง (PPHN แย่ลง) และอาจเกิดปอดรั่ว (Pneumothorax) จากปอดที่โป่งพองอยู่แล้ว<br>• ข้อ 3: การ Suction ลึกๆ บ่อยๆ เป็นการระคายเคืองและกระตุ้น Vagal reflex ทำให้ทารกขาด O2 และเพิ่มความเสี่ยง PPHN ควรทำเมื่อมีข้อบ่งชี้เท่านั้น<br>• ข้อ 4: ทารกที่หายใจหอบเหนื่อย (Tachypnea) เกิน 60 ครั้ง/นาที ต้อง NPO และให้น้ำเกลือทาง IV ห้ามป้อนนมเพราะเสี่ยงสำลักซ้ำ",
+                trick: "เด็กสำลักขี้เทา (MAS) -> กลัวเส้นเลือดปอดตีบ (PPHN) -> \"ห้ามกวน ห้ามกระตุ้นให้ร้อง ให้อยู่นิ่งๆ (Minimal handling) ให้ O2 ชุ่มๆ\"",
+                flip_trick: "หากโจทย์บอกว่า น้ำคร่ำมีขี้เทาปน แต่ทารกคลอดออกมา \"ร้องเสียงดังดี (Good cry) กล้ามเนื้อตึงตัวดี (Good tone) และ HR > 100\" (Vigorous baby) ข้อห้ามคือห้ามนำทารกไปใส่ท่อช่วยหายใจเพื่อ Suction เด็ดขาด! ให้เช็ดตัว ดูดเมือกในปากและจมูกด้วยลูกสูบยางแดง (Bulb syringe) ปกติ แล้วพาไปอุ้มแนบอกแม่ได้เลย"
+            },
+            {
+                id: 40,
+                q: "ทารกแรกเกิดน้ำหนัก 4,300 กรัม มารดามีประวัติคลอดติดไหล่ (Shoulder dystocia) ในระยะคลอด พยาบาลประเมินร่างกายทารกแรกรับพบว่า แขนขวาของทารกแนบชิดลำตัว แขนท่อนบนบิดเข้าด้านใน (Internal rotation) คว่ำมือ และข้อมือพับงอ (Waiter's tip position) เมื่อทำการทดสอบปฏิกิริยาสะดุ้งผวา (Moro reflex) พบว่า แขนขวาไม่มีการตอบสนอง แต่แขนซ้ายตอบสนองปกติ กำลังการกำมือ (Grasp reflex) ที่มือขวายังมีอยู่ตามปกติ จากอาการแสดงดังกล่าว ทารกรายนี้ได้รับบาดเจ็บจากการคลอดที่อวัยวะใด",
+                choices: [
+                    "กระดูกไหปลาร้าข้างขวาหัก (Fracture right clavicle)",
+                    "เส้นประสาทสมองคู่ที่ 7 บาดเจ็บ (Facial nerve palsy)",
+                    "กลุ่มเส้นประสาทข่ายแขนส่วนบนบาดเจ็บ (Erb-Duchenne palsy / Upper Brachial plexus injury)",
+                    "ข้อไหล่ข้างขวาหลุด (Dislocation of right hip/shoulder)"
+                ],
+                ans: 3,
+                correct_exp: "อาการแขนห้อยแนบลำตัว บิดเข้าใน คว่ำมือและงอข้อมือ (Waiter's tip appearance) ร่วมกับ Moro reflex หายไปข้างหนึ่ง แต่ Grasp reflex (การกำมือ) ยังปกติ เป็นลักษณะเฉพาะของการบาดเจ็บที่กลุ่มเส้นประสาทข่ายแขนส่วนบน (C5-C6) หรือที่เรียกว่า Erb's palsy ซึ่งมักเกิดจากการดึงรั้งศีรษะทารกให้เอียงไปด้านใดด้านหนึ่งมากเกินไปขณะทำคลอดไหล่ที่ติด (Shoulder dystocia)",
+                wrong_exp: "• ข้อ 1: กระดูกไหปลาร้าหัก (Fracture clavicle) ทารกอาจไม่ขยับแขนข้างนั้นและ Moro reflex หายไปได้เช่นกัน แต่พยาบาลจะ คลำพบเสียงกรอบแกรบ (Crepitus) ที่กระดูกไหปลาร้า และแขนไม่ได้บิดผิดรูปในลักษณะ Waiter's tip<br>• ข้อ 2: Facial palsy จะมีอาการหน้าเบี้ยว ปากเบี้ยว ตาปิดไม่สนิทข้างหนึ่ง เวลาร้อง<br>• ข้อ 4: ข้อหลุด (Dislocation) มักพบที่สะโพก (Hip) จะมีขาไม่เท่ากัน หรือรอยพับก้นไม่เท่ากัน ไม่ใช่อาการที่แขนท่อนบน",
+                trick: "คลอดติดไหล่ -> แขนห้อย บิดเข้าใน (ท่าขอติ๊ป/Waiter's tip) + กำมือได้ = Erb's palsy (Brachial plexus) | คลอดติดไหล่ -> คลำไหล่/ไหปลาร้าดังกรอบแกรบ + เด็กร้องเจ็บเวลากด = Fracture clavicle | คีมคีบ (Forceps) -> เด็กร้องแล้วปากเบี้ยว ตาปิดไม่ลง = Facial palsy",
+                flip_trick: "อาการจะสลับกันกับ Erb's palsy คือ ข้อศอกงอได้ ไหล่ขยับได้ แต่ \"มือเป็นอัมพาต (Claw hand) และทดสอบ Grasp reflex (การกำมือ) ไม่มีการตอบสนอง\" Facial nerve palsy (เส้นประสาทใบหน้าคู่ที่ 7 บาดเจ็บ): มักเกิดจากการใช้คีมช่วยคลอด (Forceps) ทารกจะตาปิดไม่สนิทข้างหนึ่ง ปากเบี้ยวเวลาที่เด็กร้อง การพยาบาลที่สำคัญที่สุดคือ \"หยอดน้ำตาเทียมและปิดตาข้างที่ปิดไม่สนิทเพื่อป้องกันตาแห้ง/กระจกตาเป็นแผล\" และต้องช่วยเรื่องการจัดท่าให้นมเพราะเด็กอาจดูดนมลำบาก"
+            }
+        ];
+
+        let questions = [];
+        let currentIndex = 0;
+        let answeredState = [];
+        let timerInterval = null;
+        let totalSeconds = 0;
+        let isReviewMode = false;
+
+        function startQuiz() {
+            questions = [...allQuestions].sort(() => Math.random() - 0.5);
+            answeredState = new Array(questions.length).fill(null);
+            isReviewMode = false;
+            
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('quiz-header').classList.remove('hidden');
+            document.getElementById('question-view').classList.remove('hidden');
+            document.getElementById('question-mode-title').innerText = "คำถาม";
+            
+            totalSeconds = 0;
+            updateTimerDisplay();
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(() => { totalSeconds++; updateTimerDisplay(); }, 1000);
+            
+            currentIndex = 0;
+            updateJumpSelect();
+            renderQuestion(0);
+        }
+
+        function updateTimerDisplay() {
+            const min = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+            const sec = (totalSeconds % 60).toString().padStart(2, '0');
+            document.getElementById('timer-display').innerText = min + ":" + sec;
+        }
+
+        function renderQuestion(index) {
+            const q = questions[index];
+            const userAns = answeredState[index];
+            
+            document.getElementById('current-q').innerText = index + 1;
+            document.getElementById('progress-bar').style.width = ((index + 1) / questions.length * 100) + '%';
+            document.getElementById('question-text').innerText = q.q;
+            
+            const container = document.getElementById('choices-container');
+            container.innerHTML = '';
+            
+            const expBox = document.getElementById('explanation-box');
+            expBox.classList.add('hidden');
+
+            const prefixes = ['ก.', 'ข.', 'ค.', 'ง.'];
+            q.choices.forEach((cText, i) => {
+                const choiceId = i + 1;
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn w-full bg-white border border-slate-200 rounded-2xl p-4 text-left group relative shadow-sm hover:border-rose-400 flex items-start gap-3 transition-all active:scale-[0.98]';
+                
+                const isCorrect = (q.ans === choiceId);
+                
+                if (isReviewMode) {
+                    btn.disabled = true;
+                    if (isCorrect) {
+                        btn.classList.add('correct');
+                    } else if (choiceId === userAns) {
+                        btn.classList.add('wrong');
+                    } else {
+                        btn.classList.add('opacity-50');
+                    }
+                    
+                    let markClass = isCorrect ? 'correct-mark' : (userAns === choiceId ? 'wrong-mark' : '');
+                    btn.innerHTML = '<div class="flex-shrink-0 w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center text-sm font-bold text-slate-400 ' + markClass + '">' + prefixes[i] + '</div>' +
+                                    '<span class="text-slate-700 text-[15px] font-medium mt-1 leading-snug">' + cText + '</span>';
+                } else {
+                    if (userAns === choiceId) {
+                        btn.classList.add('selected-choice');
+                    }
+                    btn.onclick = () => { answeredState[index] = choiceId; renderQuestion(index); };
+                    
+                    let markClass = userAns === choiceId ? 'selected-choice-mark' : '';
+                    btn.innerHTML = '<div class="flex-shrink-0 w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center text-sm font-bold text-slate-400 ' + markClass + '">' + prefixes[i] + '</div>' +
+                                    '<span class="text-slate-700 text-[15px] font-medium mt-1 leading-snug">' + cText + '</span>';
+                }
+                
+                container.appendChild(btn);
+            });
+
+            if (isReviewMode) {
+                expBox.classList.remove('hidden');
+                
+                let expHtml = '<div class="space-y-4">' +
+                              '<div class="bg-rose-50/80 p-4 rounded-xl border border-rose-200 mb-2">' +
+                              '<span class="font-bold text-rose-800 text-base">เฉลย: ' + prefixes[q.ans-1] + ' ' + q.choices[q.ans-1] + '</span>' +
+                              '</div>';
+
+                if (q.correct_exp) {
+                    expHtml += '<div class="bg-emerald-50/80 p-3.5 rounded-xl border border-emerald-200">' +
+                               '<div class="font-bold text-emerald-700 flex items-center gap-1.5 mb-1.5">' +
+                               '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> เหตุผลที่ถูกต้อง' +
+                               '</div>' +
+                               '<p class="text-slate-700 ml-5.5 leading-relaxed text-[14.5px]">' + q.correct_exp + '</p>' +
+                               '</div>';
+                }
+
+                if (q.wrong_exp) {
+                    expHtml += '<div class="bg-red-50/80 p-3.5 rounded-xl border border-red-200">' +
+                               '<div class="font-bold text-red-600 flex items-center gap-1.5 mb-1.5">' +
+                               '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg> เหตุผลข้ออื่นที่ไม่ถูกต้อง' +
+                               '</div>' +
+                               '<p class="text-slate-700 ml-5.5 leading-relaxed text-[14.5px]">' + q.wrong_exp + '</p>' +
+                               '</div>';
+                }
+
+                if (q.trick) {
+                    expHtml += '<div class="bg-amber-50/80 p-3.5 rounded-xl border border-amber-200 shadow-sm">' +
+                               '<div class="font-bold text-amber-700 flex items-center gap-1.5 mb-1.5">' +
+                               '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg> 💡 ทริคจำ' +
+                               '</div>' +
+                               '<p class="text-slate-800 ml-5.5 font-semibold text-[14.5px] leading-relaxed">' + q.trick + '</p>' +
+                               '</div>';
+                }
+
+                if (q.flip_trick) {
+                    expHtml += '<div class="bg-purple-50/80 p-3.5 rounded-xl border border-purple-200 shadow-sm">' +
+                               '<div class="font-bold text-purple-700 flex items-center gap-1.5 mb-1.5">' +
+                               '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg> 🔄 ทริคจำหากโจทย์พลิกแพลง' +
+                               '</div>' +
+                               '<p class="text-slate-800 ml-5.5 font-semibold text-[14.5px] leading-relaxed">' + q.flip_trick + '</p>' +
+                               '</div>';
+                }
+
+                expHtml += '</div>';
+                document.getElementById('explanation-content').innerHTML = expHtml;
+            }
+
+            const nextBtn = document.getElementById('next-btn');
+            const nextText = document.getElementById('next-text');
+            if (index === questions.length - 1) {
+                if(isReviewMode) {
+                    nextText.innerText = "สรุปผล";
+                    nextBtn.onclick = () => {
+                        document.getElementById('question-view').classList.add('hidden');
+                        document.getElementById('result-screen').classList.remove('hidden');
+                    };
+                    nextBtn.className = "px-4 py-3 rounded-xl bg-rose-600 text-white font-bold hover:bg-rose-700 shadow-md flex items-center justify-center gap-2";
+                } else {
+                    nextText.innerText = "ส่งข้อสอบ";
+                    nextBtn.onclick = finishQuiz;
+                    nextBtn.className = "px-4 py-3 rounded-xl bg-orange-500 text-white font-bold hover:bg-orange-600 shadow-md flex items-center justify-center gap-2";
+                }
+            } else {
+                nextText.innerText = "ถัดไป";
+                nextBtn.onclick = nextQuestion;
+                nextBtn.className = "px-4 py-3 rounded-xl bg-rose-600 text-white font-bold hover:bg-rose-700 shadow-md flex items-center justify-center gap-2";
+            }
+
+            document.getElementById('jump-select').value = index;
+            document.getElementById('content-area').scrollTop = 0;
+        }
+
+        function nextQuestion() { if (currentIndex < questions.length - 1) { currentIndex++; renderQuestion(currentIndex); } }
+        function prevQuestion() { if (currentIndex > 0) { currentIndex--; renderQuestion(currentIndex); } }
+        function jumpToQuestion(val) { if(val!=="") { currentIndex = parseInt(val); renderQuestion(currentIndex); } }
+
+        function finishQuiz() {
+            const unanswered = answeredState.filter(a => a === null).length;
+            if (unanswered > 0) {
+                if(!confirm("คุณยังไม่ได้ตอบคำถามอีก " + unanswered + " ข้อ ยืนยันที่จะส่งข้อสอบหรือไม่?")) return;
+            }
+
+            clearInterval(timerInterval);
+            document.getElementById('question-view').classList.add('hidden');
+            document.getElementById('quiz-header').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            
+            let score = 0;
+            answeredState.forEach((ans, idx) => { if(ans === questions[idx].ans) score++; });
+            
+            const percent = Math.round((score / questions.length) * 100);
+            
+            document.getElementById('result-score').innerText = score + " / " + questions.length;
+            document.getElementById('result-time').innerText = document.getElementById('timer-display').innerText;
+            document.getElementById('result-percent').innerText = percent + "%";
+
+            const resultImg = document.getElementById('result-image');
+            const resultTitle = document.getElementById('result-title');
+            
+            if (percent >= 60) {
+                resultImg.src = "https://lh3.googleusercontent.com/pw/AP1GczPLGnh70tcB9zQnFe8i3oi8EtgYdBZX-5hMHKcPAZ_l_1S4cj0Nn3dKiqIV9iP-yeOzQbjlNN4wXlf2xf8GWTcWnrvCzQbLsyGNjTcikYW5BbOUHuiFsMvjL2q0i2_i5og9CylvBeCNFm9IyvNrqwsPhg=w628-h768-s-no-gm?authuser=0";
+                resultTitle.innerText = "ยินดีด้วย! คุณสอบผ่าน";
+                resultTitle.className = "text-2xl font-bold text-emerald-600 tracking-tight text-center";
+            } else {
+                resultImg.src = "https://lh3.googleusercontent.com/pw/AP1GczNpQOH5YWD9gm-eMDWYH8msCzYqz-R3x-s5UGikgHX25MBmzjkzoilkRN7U-35UPX2aIZCUIasWoSTaOxSEUBKaAn9n5pzezFVZnnIjRLIfuI57__YsoHpKTR8oofpoDa2HAU225AzncggyKdvZwfit3Q=w923-h768-s-no-gm?authuser=0";
+                resultTitle.innerText = "พยายามใหม่อีกนิดนะ!";
+                resultTitle.className = "text-2xl font-bold text-orange-500 tracking-tight text-center";
+            }
+        }
+
+        function viewReview() {
+            isReviewMode = true;
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-header').classList.remove('hidden');
+            document.getElementById('question-view').classList.remove('hidden');
+            document.getElementById('question-mode-title').innerText = "ตรวจสอบคำตอบและคำอธิบาย";
+            currentIndex = 0; 
+            updateJumpSelect();
+            renderQuestion(0);
+        }
+
+        function resetQuiz() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+
+        function updateJumpSelect() {
+            const select = document.getElementById('jump-select');
+            select.innerHTML = '<option value="">-- ข้ามไปยังข้อ --</option>';
+            questions.forEach((q, i) => {
+                const opt = document.createElement('option');
+                opt.value = i;
+                let status = "";
+                if(isReviewMode) {
+                    status = answeredState[i] === q.ans ? "✅ " : "❌ ";
+                } else {
+                    status = answeredState[i] !== null ? "✓ " : "⏳ ";
+                }
+                opt.innerText = status + "ข้อ " + (i+1) + ": " + q.q.substring(0, 30) + "...";
+                select.appendChild(opt);
+            });
+        }
+
+        document.getElementById('display-total-q').innerText = "จำนวน " + allQuestions.length + " ข้อ";
+        document.getElementById('total-q').innerText = allQuestions.length;
+    </script>
+</body>
+</html>
